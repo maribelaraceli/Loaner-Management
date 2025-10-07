@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_action_role">
+    <sys_ui_action_role action="INSERT_OR_UPDATE">
+        <sys_class_name>sys_ui_action_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-02 21:48:47</sys_created_on>
+        <sys_id>a2718822c3503210da7b9702b401312d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Send to Repair.x_1079887_loaner_0.lva_user</sys_name>
+        <sys_package display_value="Loaner Vehicle Request and Inventory" source="x_1079887_loaner_0">5f41d9a3c3803210da7b9702b4013135</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_ui_action display_value="Send to Repair">23a85b8ac3d43210da7b9702b4013104</sys_ui_action>
+        <sys_update_name>sys_ui_action_role_a2718822c3503210da7b9702b401312d</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-02 21:48:47</sys_updated_on>
+        <sys_user_role display_value="x_1079887_loaner_0.lva_user" name="x_1079887_loaner_0.lva_user">e741d9a3c3803210da7b9702b401317b</sys_user_role>
+    </sys_ui_action_role>
+</record_update>

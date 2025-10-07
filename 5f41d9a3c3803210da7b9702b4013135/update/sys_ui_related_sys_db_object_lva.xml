@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_related sys_domain="global" table="sys_db_object" version="2" view="lva">
+        <sys_ui_related_list_entry action="INSERT_OR_UPDATE">
+            <filter/>
+            <list_id display_value="Table - LVA" name="sys_db_object" related_list="NULL" sys_domain="global" view="271b992bc3803210da7b9702b40131aa">50a84550c31c3210da7b9702b401317d</list_id>
+            <order_by/>
+            <position>0</position>
+            <related_list>REL:27900e83c3713000bac1addbdfba8fb6</related_list>
+            <sys_class_name>sys_ui_related_list_entry</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-09-26 03:12:38</sys_created_on>
+            <sys_id>9ca84550c31c3210da7b9702b401317d</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-09-26 03:12:38</sys_updated_on>
+        </sys_ui_related_list_entry>
+        <sys_ui_related_list_entry action="INSERT_OR_UPDATE">
+            <filter/>
+            <list_id display_value="Table - LVA" name="sys_db_object" related_list="NULL" sys_domain="global" view="271b992bc3803210da7b9702b40131aa">50a84550c31c3210da7b9702b401317d</list_id>
+            <order_by/>
+            <position>1</position>
+            <related_list>REL:6ad364caff220210f93c711d03cb1474</related_list>
+            <sys_class_name>sys_ui_related_list_entry</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-09-26 03:12:38</sys_created_on>
+            <sys_id>90a84550c31c3210da7b9702b401317e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-09-26 03:12:38</sys_updated_on>
+        </sys_ui_related_list_entry>
+        <sys_ui_related_list_entry action="INSERT_OR_UPDATE">
+            <filter/>
+            <list_id display_value="Table - LVA" name="sys_db_object" related_list="NULL" sys_domain="global" view="271b992bc3803210da7b9702b40131aa">50a84550c31c3210da7b9702b401317d</list_id>
+            <order_by/>
+            <position>2</position>
+            <related_list>REL:17a52313bf1030001875647fcf0739d4</related_list>
+            <sys_class_name>sys_ui_related_list_entry</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-09-26 03:12:38</sys_created_on>
+            <sys_id>94a84550c31c3210da7b9702b401317e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-09-26 03:12:38</sys_updated_on>
+        </sys_ui_related_list_entry>
+        <sys_ui_related_list_entry action="INSERT_OR_UPDATE">
+            <filter/>
+            <list_id display_value="Table - LVA" name="sys_db_object" related_list="NULL" sys_domain="global" view="271b992bc3803210da7b9702b40131aa">50a84550c31c3210da7b9702b401317d</list_id>
+            <order_by/>
+            <position>3</position>
+            <related_list>v_index_creator.table</related_list>
+            <sys_class_name>sys_ui_related_list_entry</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-09-26 03:12:38</sys_created_on>
+            <sys_id>98a84550c31c3210da7b9702b401317e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-09-26 03:12:38</sys_updated_on>
+        </sys_ui_related_list_entry>
+        <sys_ui_related_list_entry action="INSERT_OR_UPDATE">
+            <filter/>
+            <list_id display_value="Table - LVA" name="sys_db_object" related_list="NULL" sys_domain="global" view="271b992bc3803210da7b9702b40131aa">50a84550c31c3210da7b9702b401317d</list_id>
+            <order_by/>
+            <position>4</position>
+            <related_list>REL:a81e90f153311200efd6cbaac2dc3451</related_list>
+            <sys_class_name>sys_ui_related_list_entry</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-09-26 03:12:38</sys_created_on>
+            <sys_id>9ca84550c31c3210da7b9702b401317e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-09-26 03:12:38</sys_updated_on>
+        </sys_ui_related_list_entry>
+        <sys_ui_related_list action="INSERT_OR_UPDATE">
+            <calculated_name>Table - LVA</calculated_name>
+            <filter/>
+            <name>sys_db_object</name>
+            <order_by/>
+            <position/>
+            <related_list/>
+            <sys_class_name>sys_ui_related_list</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-09-26 03:12:38</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>50a84550c31c3210da7b9702b401317d</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Table - LVA</sys_name>
+            <sys_package display_value="Loaner Vehicle Request and Inventory" source="x_1079887_loaner_0">5f41d9a3c3803210da7b9702b4013135</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+            <sys_update_name>sys_ui_related_sys_db_object_lva</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-09-26 03:12:38</sys_updated_on>
+            <sys_user/>
+            <view display_value="LVA" name="lva">271b992bc3803210da7b9702b40131aa</view>
+            <view_name/>
+        </sys_ui_related_list>
+    </sys_ui_related>
+</record_update>

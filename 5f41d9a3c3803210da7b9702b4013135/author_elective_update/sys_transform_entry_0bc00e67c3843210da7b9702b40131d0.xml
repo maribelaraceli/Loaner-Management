@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_transform_entry">
+    <sys_transform_entry action="DELETE">
+        <choice_action>create</choice_action>
+        <coalesce>false</coalesce>
+        <coalesce_case_sensitive>false</coalesce_case_sensitive>
+        <coalesce_empty_fields>false</coalesce_empty_fields>
+        <date_format>yyyy-MM-dd HH:mm:ss</date_format>
+        <map display_value="Copy of Loaner Catalog Data">4bc0c667c3843210da7b9702b4013192</map>
+        <reference_value_field/>
+        <source_field>u_vehicle_make</source_field>
+        <source_script><![CDATA[answer = (function transformEntry(source) {
+
+	// Add your code here
+	return ""; // return the value to be put into the target field
+
+})(source);]]></source_script>
+        <source_table>x_1079887_loaner_0_loaner_catalog_data</source_table>
+        <sys_class_name>sys_transform_entry</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-09-23 23:22:35</sys_created_on>
+        <sys_id>0bc00e67c3843210da7b9702b40131d0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>u_vehicle_make</sys_name>
+        <sys_package display_value="Loaner Vehicle Request and Inventory" source="x_1079887_loaner_0">5f41d9a3c3803210da7b9702b4013135</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_update_name>sys_transform_entry_0bc00e67c3843210da7b9702b40131d0</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-09-23 23:22:35</sys_updated_on>
+        <target_field>vehicle_make</target_field>
+        <target_table>x_1079887_loaner_0_loaner_vehicle_catalog</target_table>
+        <use_source_script>false</use_source_script>
+    </sys_transform_entry>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</application>
+        <file_path/>
+        <instance_id>b85c6ad51b060ad032182f8dee4bcb3f</instance_id>
+        <instance_name>dev265236</instance_name>
+        <name>sys_transform_entry_0bc00e67c3843210da7b9702b40131d0</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_transform_entry"&gt;&lt;sys_transform_entry action="INSERT_OR_UPDATE"&gt;&lt;choice_action&gt;create&lt;/choice_action&gt;&lt;coalesce&gt;false&lt;/coalesce&gt;&lt;coalesce_case_sensitive&gt;false&lt;/coalesce_case_sensitive&gt;&lt;coalesce_empty_fields&gt;false&lt;/coalesce_empty_fields&gt;&lt;date_format&gt;yyyy-MM-dd HH:mm:ss&lt;/date_format&gt;&lt;map display_value="Copy of Loaner Catalog Data"&gt;4bc0c667c3843210da7b9702b4013192&lt;/map&gt;&lt;reference_value_field/&gt;&lt;source_field&gt;u_vehicle_make&lt;/source_field&gt;&lt;source_script&gt;&lt;![CDATA[answer = (function transformEntry(source) {
+
+	// Add your code here
+	return ""; // return the value to be put into the target field
+
+})(source);]]&gt;&lt;/source_script&gt;&lt;source_table&gt;x_1079887_loaner_0_loaner_catalog_data&lt;/source_table&gt;&lt;sys_class_name&gt;sys_transform_entry&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-09-23 23:22:35&lt;/sys_created_on&gt;&lt;sys_id&gt;0bc00e67c3843210da7b9702b40131d0&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;u_vehicle_make&lt;/sys_name&gt;&lt;sys_package display_value="Loaner Vehicle Request and Inventory" source="x_1079887_loaner_0"&gt;5f41d9a3c3803210da7b9702b4013135&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Loaner Vehicle Request and Inventory"&gt;5f41d9a3c3803210da7b9702b4013135&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_transform_entry_0bc00e67c3843210da7b9702b40131d0&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-09-23 23:22:35&lt;/sys_updated_on&gt;&lt;target_field&gt;vehicle_make&lt;/target_field&gt;&lt;target_table&gt;x_1079887_loaner_0_loaner_vehicle_catalog&lt;/target_table&gt;&lt;use_source_script&gt;false&lt;/use_source_script&gt;&lt;/sys_transform_entry&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>315350160</payload_hash>
+        <record_name>u_vehicle_make</record_name>
+        <reverted_from/>
+        <source>eb41d9a3c3803210da7b9702b4013176</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-09-23 23:22:35</sys_created_on>
+        <sys_id>47c00e67c3843210da7b9702b40131d2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19978e2d64a0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-09-23 23:22:35</sys_updated_on>
+        <type>Field Map</type>
+        <update_guid>cbc00e6758843210b85f02019ff187d1</update_guid>
+        <update_guid_history>cbc00e6758843210b85f02019ff187d1:315350160</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-09-23 23:23:08</sys_created_on>
+        <sys_db_object display_value="" name="sys_transform_entry">sys_transform_entry</sys_db_object>
+        <sys_id>04e16cdb44d64fa48240feea1dec3679</sys_id>
+        <sys_metadata>0bc00e67c3843210da7b9702b40131d0</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>u_vehicle_make</sys_name>
+        <sys_package display_value="Loaner Vehicle Request and Inventory" source="x_1079887_loaner_0">5f41d9a3c3803210da7b9702b4013135</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_scope_delete display_value="">a4dcfe5df6264a3ca3ccd2f58f883f90</sys_scope_delete>
+        <sys_update_name>sys_transform_entry_0bc00e67c3843210da7b9702b40131d0</sys_update_name>
+        <sys_update_version display_value="sys_transform_entry_0bc00e67c3843210da7b9702b40131d0">47c00e67c3843210da7b9702b40131d2</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-09-23 23:23:08</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

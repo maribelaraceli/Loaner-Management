@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section action="DELETE" caption="New Section" section_id="bf9070dcc3583210da7b9702b401314c" sys_domain="global" table="x_1079887_loaner_0_loaner_vehicle_catalog" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>u_glide_list_1</element>
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-09-26 01:27:46</sys_created_on>
+            <sys_id>c4a070dcc3583210da7b9702b40131cf</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="New Section" display_value="New Section" name="x_1079887_loaner_0_loaner_vehicle_catalog" sys_domain="global" view="Default view">bf9070dcc3583210da7b9702b401314c</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-09-26 01:27:46</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-09-26 01:27:46</sys_created_on>
+            <sys_id>44a070dcc3583210da7b9702b40131d0</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="New Section" display_value="New Section" name="x_1079887_loaner_0_loaner_vehicle_catalog" sys_domain="global" view="Default view">bf9070dcc3583210da7b9702b401314c</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-09-26 01:27:46</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_section action="DELETE">
+            <caption>New Section</caption>
+            <header>false</header>
+            <name>x_1079887_loaner_0_loaner_vehicle_catalog</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-09-26 01:27:45</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>bf9070dcc3583210da7b9702b401314c</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_1079887_loaner_0_loaner_vehicle_catalog</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="Loaner Vehicle Request and Inventory" source="x_1079887_loaner_0">5f41d9a3c3803210da7b9702b4013135</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+            <sys_update_name>sys_ui_section_bf9070dcc3583210da7b9702b401314c</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-09-26 01:27:45</sys_updated_on>
+            <sys_user/>
+            <title>false</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</application>
+        <file_path/>
+        <instance_id>b85c6ad51b060ad032182f8dee4bcb3f</instance_id>
+        <instance_name>dev265236</instance_name>
+        <name>sys_ui_section_bf9070dcc3583210da7b9702b401314c</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update><sys_ui_section caption="New Section" section_id="bf9070dcc3583210da7b9702b401314c" sys_domain="global" table="x_1079887_loaner_0_loaner_vehicle_catalog" version="3" view=""><sys_ui_element action="INSERT_OR_UPDATE"><element>u_glide_list_1</element><position>0</position><sys_created_by>admin</sys_created_by><sys_created_on>2025-09-26 01:27:46</sys_created_on><sys_id>c4a070dcc3583210da7b9702b40131cf</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="New Section" display_value="New Section" name="x_1079887_loaner_0_loaner_vehicle_catalog" sys_domain="global" view="Default view">bf9070dcc3583210da7b9702b401314c</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2025-09-26 01:27:46</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>.split</element><position>1</position><sys_created_by>admin</sys_created_by><sys_created_on>2025-09-26 01:27:46</sys_created_on><sys_id>44a070dcc3583210da7b9702b40131d0</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="New Section" display_value="New Section" name="x_1079887_loaner_0_loaner_vehicle_catalog" sys_domain="global" view="Default view">bf9070dcc3583210da7b9702b401314c</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2025-09-26 01:27:46</sys_updated_on><sys_user/><type>.split</type></sys_ui_element><sys_ui_section action="INSERT_OR_UPDATE"><caption>New Section</caption><header>false</header><name>x_1079887_loaner_0_loaner_vehicle_catalog</name><roles/><sys_class_name>sys_ui_section</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2025-09-26 01:27:45</sys_created_on><sys_domain>global</sys_domain><sys_domain_path>/</sys_domain_path><sys_id>bf9070dcc3583210da7b9702b401314c</sys_id><sys_mod_count>0</sys_mod_count><sys_name>x_1079887_loaner_0_loaner_vehicle_catalog</sys_name><sys_overrides/><sys_package display_value="Loaner Vehicle Request and Inventory" source="x_1079887_loaner_0">5f41d9a3c3803210da7b9702b4013135</sys_package><sys_policy/><sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope><sys_update_name>sys_ui_section_bf9070dcc3583210da7b9702b401314c</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2025-09-26 01:27:45</sys_updated_on><sys_user/><title>false</title><view display_value="Default view" name="NULL">Default view</view><view_name/></sys_ui_section></sys_ui_section></record_update>]]></payload>
+        <payload_hash>350008259</payload_hash>
+        <record_name>Loaner Vehicle Catalog</record_name>
+        <reverted_from/>
+        <source>eb41d9a3c3803210da7b9702b4013176</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-09-26 01:27:46</sys_created_on>
+        <sys_id>c4a070dcc3583210da7b9702b40131d2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19983a227ee0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-09-26 01:27:46</sys_updated_on>
+        <type>Form Layout</type>
+        <update_guid>cca070dcbe5832109c8718c07c2b38d1</update_guid>
+        <update_guid_history>cca070dcbe5832109c8718c07c2b38d1:350008259</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-09-26 01:28:23</sys_created_on>
+        <sys_db_object display_value="" name="sys_ui_section">sys_ui_section</sys_db_object>
+        <sys_id>3fcdd981704248bc950e061ef8931d24</sys_id>
+        <sys_metadata>bf9070dcc3583210da7b9702b401314c</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>New Section</sys_name>
+        <sys_package display_value="Loaner Vehicle Request and Inventory" source="x_1079887_loaner_0">5f41d9a3c3803210da7b9702b4013135</sys_package>
+        <sys_parent display_value="Loaner Vehicle Catalog">82a29927c3803210da7b9702b40131af</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_scope_delete display_value="">a4dcfe5df6264a3ca3ccd2f58f883f90</sys_scope_delete>
+        <sys_update_name>sys_ui_section_bf9070dcc3583210da7b9702b401314c</sys_update_name>
+        <sys_update_version display_value="sys_ui_section_bf9070dcc3583210da7b9702b401314c">c4a070dcc3583210da7b9702b40131d2</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-09-26 01:28:23</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

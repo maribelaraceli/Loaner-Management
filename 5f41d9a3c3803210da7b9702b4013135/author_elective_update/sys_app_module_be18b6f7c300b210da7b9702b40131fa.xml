@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_app_module">
+    <sys_app_module action="DELETE">
+        <active>true</active>
+        <application display_value="Vehicle Tracker">72187637c3c43210da7b9702b401310d</application>
+        <assessment/>
+        <device_type/>
+        <filter/>
+        <hint/>
+        <homepage/>
+        <image/>
+        <link_type>LIST</link_type>
+        <map_page/>
+        <mobile_title>Vehicle Trackers</mobile_title>
+        <mobile_view_name>Mobile</mobile_view_name>
+        <name>x_1079887_loaner_0_vehicle_tracker</name>
+        <order/>
+        <override_menu_roles>false</override_menu_roles>
+        <query/>
+        <report/>
+        <require_confirmation>true</require_confirmation>
+        <roles/>
+        <sys_class_name>sys_app_module</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-09-24 22:02:44</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>be18b6f7c300b210da7b9702b40131fa</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Vehicle Trackers</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Loaner Vehicle Request and Inventory" source="x_1079887_loaner_0">5f41d9a3c3803210da7b9702b4013135</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_update_name>sys_app_module_be18b6f7c300b210da7b9702b40131fa</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-09-24 22:02:44</sys_updated_on>
+        <timeline_page/>
+        <title>Vehicle Trackers</title>
+        <uncancelable>false</uncancelable>
+        <view_name/>
+        <window_name/>
+    </sys_app_module>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</application>
+        <file_path/>
+        <instance_id>b85c6ad51b060ad032182f8dee4bcb3f</instance_id>
+        <instance_name>dev265236</instance_name>
+        <name>sys_app_module_be18b6f7c300b210da7b9702b40131fa</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_app_module"><sys_app_module action="INSERT_OR_UPDATE"><active>true</active><application display_value="Vehicle Tracker">72187637c3c43210da7b9702b401310d</application><assessment/><device_type/><filter/><hint/><homepage/><image/><link_type>LIST</link_type><map_page/><mobile_title>Vehicle Trackers</mobile_title><mobile_view_name>Mobile</mobile_view_name><name>x_1079887_loaner_0_vehicle_tracker</name><order/><override_menu_roles>false</override_menu_roles><query/><report/><require_confirmation>true</require_confirmation><roles/><sys_class_name>sys_app_module</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2025-09-24 22:02:44</sys_created_on><sys_domain>global</sys_domain><sys_domain_path>/</sys_domain_path><sys_id>be18b6f7c300b210da7b9702b40131fa</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Vehicle Trackers</sys_name><sys_overrides/><sys_package display_value="Loaner Vehicle Request and Inventory" source="x_1079887_loaner_0">5f41d9a3c3803210da7b9702b4013135</sys_package><sys_policy/><sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope><sys_update_name>sys_app_module_be18b6f7c300b210da7b9702b40131fa</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2025-09-24 22:02:44</sys_updated_on><timeline_page/><title>Vehicle Trackers</title><uncancelable>false</uncancelable><view_name/><window_name/></sys_app_module></record_update>]]></payload>
+        <payload_hash>312652859</payload_hash>
+        <record_name>Vehicle Trackers</record_name>
+        <reverted_from/>
+        <source>eb41d9a3c3803210da7b9702b4013176</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-09-24 22:02:44</sys_created_on>
+        <sys_id>8718b6f7c300b210da7b9702b40131fd</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1997dc0155c0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-09-24 22:02:44</sys_updated_on>
+        <type>Module</type>
+        <update_guid>fa18b6f77800b210ffe3e8a53db664fc</update_guid>
+        <update_guid_history>fa18b6f77800b210ffe3e8a53db664fc:312652859</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="Vehicle Trackers">00fa3afbc300b210da7b9702b4013120</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-09-24 22:15:06</sys_created_on>
+        <sys_db_object display_value="" name="sys_app_module">sys_app_module</sys_db_object>
+        <sys_id>03b3081f919f429e80295aa68517eac1</sys_id>
+        <sys_metadata>be18b6f7c300b210da7b9702b40131fa</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Vehicle Trackers</sys_name>
+        <sys_package display_value="Loaner Vehicle Request and Inventory" source="x_1079887_loaner_0">5f41d9a3c3803210da7b9702b4013135</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_scope_delete display_value="">a4dcfe5df6264a3ca3ccd2f58f883f90</sys_scope_delete>
+        <sys_update_name>sys_app_module_be18b6f7c300b210da7b9702b40131fa</sys_update_name>
+        <sys_update_version display_value="sys_app_module_be18b6f7c300b210da7b9702b40131fa">8718b6f7c300b210da7b9702b40131fd</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-09-24 22:15:06</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

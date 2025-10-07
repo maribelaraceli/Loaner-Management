@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_ui_module">
+    <sys_ui_module action="DELETE">
+        <active>true</active>
+        <application display_value="Vehicle Tracker">0318b6f7c300b210da7b9702b40131fe</application>
+        <filter/>
+        <name>Vehicle Trackers</name>
+        <order/>
+        <path/>
+        <path_relative_to_root>false</path_relative_to_root>
+        <roles/>
+        <sys_class_name>sys_ui_module</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-09-24 22:02:44</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>4f18f6f7c300b210da7b9702b4013100</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Vehicle Trackers</sys_name>
+        <sys_package display_value="Loaner Vehicle Request and Inventory" source="x_1079887_loaner_0">5f41d9a3c3803210da7b9702b4013135</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_update_name>sys_ui_module_4f18f6f7c300b210da7b9702b4013100</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-09-24 22:02:44</sys_updated_on>
+        <table>x_1079887_loaner_0_vehicle_tracker</table>
+        <uncancelable>false</uncancelable>
+        <view_name/>
+    </sys_ui_module>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</application>
+        <file_path/>
+        <instance_id>b85c6ad51b060ad032182f8dee4bcb3f</instance_id>
+        <instance_name>dev265236</instance_name>
+        <name>sys_ui_module_4f18f6f7c300b210da7b9702b4013100</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_ui_module"><sys_ui_module action="INSERT_OR_UPDATE"><active>true</active><application display_value="Vehicle Tracker">0318b6f7c300b210da7b9702b40131fe</application><filter/><name>Vehicle Trackers</name><order/><path/><path_relative_to_root>false</path_relative_to_root><roles/><sys_class_name>sys_ui_module</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2025-09-24 22:02:44</sys_created_on><sys_domain>global</sys_domain><sys_domain_path>/</sys_domain_path><sys_id>4f18f6f7c300b210da7b9702b4013100</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Vehicle Trackers</sys_name><sys_package display_value="Loaner Vehicle Request and Inventory" source="x_1079887_loaner_0">5f41d9a3c3803210da7b9702b4013135</sys_package><sys_policy/><sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope><sys_update_name>sys_ui_module_4f18f6f7c300b210da7b9702b4013100</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2025-09-24 22:02:44</sys_updated_on><table>x_1079887_loaner_0_vehicle_tracker</table><uncancelable>false</uncancelable><view_name/></sys_ui_module></record_update>]]></payload>
+        <payload_hash>997387443</payload_hash>
+        <record_name>Vehicle Trackers</record_name>
+        <reverted_from/>
+        <source>eb41d9a3c3803210da7b9702b4013176</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-09-24 22:02:44</sys_created_on>
+        <sys_id>cb18f6f7c300b210da7b9702b4013103</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1997dc015af0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-09-24 22:02:44</sys_updated_on>
+        <type>Module</type>
+        <update_guid>0318f6f7e600b2101ed9e76288ed2803</update_guid>
+        <update_guid_history>0318f6f7e600b2101ed9e76288ed2803:997387443</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-09-24 22:15:07</sys_created_on>
+        <sys_db_object display_value="" name="sys_ui_module">sys_ui_module</sys_db_object>
+        <sys_id>0bcc76d1b85847af84add2b5a50def09</sys_id>
+        <sys_metadata>4f18f6f7c300b210da7b9702b4013100</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Vehicle Trackers</sys_name>
+        <sys_package display_value="Loaner Vehicle Request and Inventory" source="x_1079887_loaner_0">5f41d9a3c3803210da7b9702b4013135</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_scope_delete display_value="">a4dcfe5df6264a3ca3ccd2f58f883f90</sys_scope_delete>
+        <sys_update_name>sys_ui_module_4f18f6f7c300b210da7b9702b4013100</sys_update_name>
+        <sys_update_version display_value="sys_ui_module_4f18f6f7c300b210da7b9702b4013100">cb18f6f7c300b210da7b9702b4013103</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-09-24 22:15:07</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>
