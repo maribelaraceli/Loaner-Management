@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_hub_flow">
+    <sys_hub_flow action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>false</active>
+        <annotation/>
+        <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,labelCacheCleanUpExecuted=true,viewActivatedIn=naturalLanguage</attributes>
+        <authored_on_release_version>28100</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <compiler_build/>
+        <copied_from>2c3e8df8c3e83210da7b9702b401312b</copied_from>
+        <copied_from_name>Return Reschedule Submissions</copied_from_name>
+        <description>Triggers on Return Reschedule catalog item.
+Gather variables from the request. a. Send out an approval to the Manager group
+b. If approved, update the following fields on the tracker record: Reschedule status - mark as approved and Expected Return Date - set to the rescheduled return date and Reschedule Reason - set to Reason for Rescheduling.
+c. Notify via email to the requestor that the return date has been changed. Create an automated notification for return reschedules:
+a. Email includes details: Vehicle, Current Return Date, New Return Date, Reason for Reschedule.
+d. Notification sent to Assigned To user and requestor.
+e. Verified by submitting a reschedule request and confirming all recipients receive the email.</description>
+        <display_name_after_preview/>
+        <flow_priority>MEDIUM</flow_priority>
+        <generation_source/>
+        <internal_name>copy_of_return_reschedule_submissions</internal_name>
+        <label_cache>[{"name":"4dd17c29-fbb6-4725-a0e8-d74136a6d823.requestor_name","label":"1 - Get Catalog Variables➛requestor_name","reference":"","reference_display":"","type":"string","base_type":"string","parent_table_name":null,"column_name":"","choices":null,"usedInstances":{"9ec36f86-2f8c-449f-b688-9f2b5aae00be":["ah_to",null]},"attributes":{"catalogType":"6","catalogTypeLabel":"Single Line Text"}},{"name":"4dd17c29-fbb6-4725-a0e8-d74136a6d823.new_return_date","label":"1 - Get Catalog Variables➛new_return_date","reference":"","reference_display":"","type":"glide_date","base_type":"glide_date","parent_table_name":null,"column_name":"","choices":null,"usedInstances":{"9ec36f86-2f8c-449f-b688-9f2b5aae00be":[null],"dd3f66ec-a18d-455e-88c8-83216108c056":["conditions"]},"attributes":{"catalogType":"9","catalogTypeLabel":"Date"}},{"name":"Service Catalog_1.request_item","label":"Trigger - Service Catalog➛Requested Item Record","reference":"sc_req_item","reference_display":"Requested Item","type":"reference","base_type":"reference","parent_table_name":null,"column_name":null,"choices":null,"usedInstances":{"9ec36f86-2f8c-449f-b688-9f2b5aae00be":["record"],"e907ef6f-4301-4f7a-91e3-9b33f37f874c":["record"],"f35f705c-3c59-441e-a1d8-fa86ea7acc71":["record"],"208ccb64-2580-45eb-851d-b0239571e809":["record"]},"attributes":{"default_search_field":"number"}},{"name":"4dd17c29-fbb6-4725-a0e8-d74136a6d823.reason_for_rescheduling","label":"1 - Get Catalog Variables➛reason_for_rescheduling","reference":"","reference_display":"","type":"multi_small","base_type":"multi_small","parent_table_name":null,"column_name":"","choices":null,"usedInstances":{"9ec36f86-2f8c-449f-b688-9f2b5aae00be":[null],"dd3f66ec-a18d-455e-88c8-83216108c056":["conditions"]},"attributes":{"catalogType":"2","catalogTypeLabel":"Multi Line Text"}},{"name":"{{static.d35dcb6cc3203210da7b9702b40131d8}}","label":"Loaner Vehicle Managers","reference":"sys_user_group","reference_display":"Group","type":"reference","base_type":"reference","parent_table_name":null,"column_name":null,"choices":null,"usedInstances":{"f35f705c-3c59-441e-a1d8-fa86ea7acc71":["approval_conditions"]},"attributes":null},{"name":"4dd17c29-fbb6-4725-a0e8-d74136a6d823.vehicle_request","label":"1 - Get Catalog Variables➛vehicle_request","reference":"x_1079887_loaner_0_vehicle_tracker","reference_display":"Vehicle Tracker","type":"reference","base_type":"reference","parent_table_name":null,"column_name":null,"choices":null,"usedInstances":{"9ec36f86-2f8c-449f-b688-9f2b5aae00be":[null]},"attributes":{"catalogType":"8","catalogTypeLabel":"Reference"}},{"name":"Service Catalog_1.table_name","label":"Trigger - Service Catalog➛Table Name","reference":null,"reference_display":null,"type":"table_name","base_type":"table_name","parent_table_name":null,"column_name":null,"choices":null,"usedInstances":{},"attributes":{"test_input_hidden":"true"}},{"name":"f35f705c-3c59-441e-a1d8-fa86ea7acc71.approval_state","label":"2 - Ask For Approval➛Approval State","reference":null,"reference_display":"Approval State","type":"choice","base_type":"choice","parent_table_name":null,"column_name":null,"choices":[{"label":"-- None --","value":"","order":0.0},{"label":"Not Yet Requested","value":"not requested","order":1.0},{"label":"Requested","value":"requested","order":2.0},{"label":"Approved","value":"approved","order":3.0},{"label":"Rejected","value":"rejected","order":4.0},{"label":"Cancelled","value":"cancelled","order":5.0},{"label":"No Longer Required","value":"not_required","order":6.0},{"label":"Skipped","value":"skipped","order":7.0}],"usedInstances":{"8b164681-8879-4912-af3e-748976eb2cbd":["condition"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"4dd17c29-fbb6-4725-a0e8-d74136a6d823.tracker_number","label":"1 - Get Catalog Variables➛tracker_number","reference":"","reference_display":"tracker_number","type":"string","base_type":"string","parent_table_name":null,"column_name":null,"choices":null,"usedInstances":{"f35f705c-3c59-441e-a1d8-fa86ea7acc71":["record"],"e17ad242-8517-445c-b626-0a9bc2801e50":["table_name"]},"attributes":{"catalogType":"6","catalogTypeLabel":"Single Line Text"}},{"name":"4dd17c29-fbb6-4725-a0e8-d74136a6d823.veh_req_o_trk_num","label":"1 - Get Catalog Variables➛veh_req_o_trk_num","reference":"x_1079887_loaner_0_vehicle_tracker","reference_display":"Vehicle Tracker","type":"reference","base_type":"reference","parent_table_name":null,"column_name":"","choices":null,"usedInstances":{"9ec36f86-2f8c-449f-b688-9f2b5aae00be":["ah_subject",null]},"attributes":{"catalogType":"8","catalogTypeLabel":"Reference"}}]</label_cache>
+        <latest_snapshot/>
+        <master_snapshot/>
+        <master_snapshot_digest/>
+        <name>Notification &amp; Email Return Reschedule Submissions</name>
+        <natlang/>
+        <outputs/>
+        <pre_compiled>false</pre_compiled>
+        <remote_trigger_id/>
+        <run_as>user</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <show_draft_actions>false</show_draft_actions>
+        <show_triggered_flows>false</show_triggered_flows>
+        <status>draft</status>
+        <substatus/>
+        <sys_class_name>sys_hub_flow</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-13 01:56:00</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>571a54bdc3e43210da7b9702b40131f0</sys_id>
+        <sys_mod_count>36</sys_mod_count>
+        <sys_name>Notification &amp; Email Return Reschedule Submissions</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Loaner Vehicle Request and Inventory" source="x_1079887_loaner_0">5f41d9a3c3803210da7b9702b4013135</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_update_name>sys_hub_flow_571a54bdc3e43210da7b9702b40131f0</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-13 02:12:10</sys_updated_on>
+        <type>flow</type>
+        <updation_source/>
+        <version>2</version>
+        <version_record display_value="Created 2025-10-12 19:12:01">0ecd58f1c3283210da7b9702b4013110</version_record>
+    </sys_hub_flow>
+    <sys_translated_text action="delete_multiple" query="documentkey=571a54bdc3e43210da7b9702b40131f0"/>
+    <sys_variable_value action="delete_multiple" query="document_key=571a54bdc3e43210da7b9702b40131f0"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=571a54bdc3e43210da7b9702b40131f0"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=571a54bdc3e43210da7b9702b40131f0^sys_idNOT IN531a54bdc3e43210da7b9702b40131f1"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>571a54bdc3e43210da7b9702b40131f0</id>
+        <name>Copy of Return Reschedule Submissions</name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-13 01:56:00</sys_created_on>
+        <sys_id>531a54bdc3e43210da7b9702b40131f1</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-13 01:56:00</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=531a54bdc3e43210da7b9702b40131f1"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=571a54bdc3e43210da7b9702b40131f0^sys_idNOT IN531a54bdc3e43210da7b9702b40131f7,971a94bdc3e43210da7b9702b4013107"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>default_search_field=number,element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=reference</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>request_item</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="Reference">reference</internal_type>
+        <label>Request Item</label>
+        <mandatory>true</mandatory>
+        <max_length>32</max_length>
+        <model display_value="Notification &amp; Email Return Reschedule Submissions">571a54bdc3e43210da7b9702b40131f0</model>
+        <model_id>571a54bdc3e43210da7b9702b40131f0</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_571a54bdc3e43210da7b9702b40131f0</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference display_value="" name="sc_req_item">sc_req_item</reference>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-13 01:56:00</sys_created_on>
+        <sys_id>531a54bdc3e43210da7b9702b40131f7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-13 01:56:00</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=531a54bdc3e43210da7b9702b40131f7"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value>sc_req_item</default_value>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>table_name</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">table_name</internal_type>
+        <label>Table Name</label>
+        <mandatory>false</mandatory>
+        <max_length>40</max_length>
+        <model display_value="Notification &amp; Email Return Reschedule Submissions">571a54bdc3e43210da7b9702b40131f0</model>
+        <model_id>571a54bdc3e43210da7b9702b40131f0</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_571a54bdc3e43210da7b9702b40131f0</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>true</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-13 01:56:00</sys_created_on>
+        <sys_id>971a94bdc3e43210da7b9702b4013107</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-13 01:56:00</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=971a94bdc3e43210da7b9702b4013107"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=571a54bdc3e43210da7b9702b40131f0"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=571a54bdc3e43210da7b9702b40131f0"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=571a54bdc3e43210da7b9702b40131f0"/>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=571a54bdc3e43210da7b9702b40131f0^sys_idNOT IN171a94bdc3e43210da7b9702b4013141"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Send Email">c1806bf4a70323008299b39f087901cb</action_type>
+        <action_type_parent display_value="Send Email">98c181d20b100300d97d8bf637673ab5</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>c1806bf4a70323008299b39f087901cb</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Notification &amp; Email Return Reschedule Submissions">571a54bdc3e43210da7b9702b40131f0</flow>
+        <generation_source/>
+        <order>1</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-13 01:56:00</sys_created_on>
+        <sys_id>171a94bdc3e43210da7b9702b4013141</sys_id>
+        <sys_mod_count>12</sys_mod_count>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-13 02:07:08</sys_updated_on>
+        <ui_id>9ec36f86-2f8c-449f-b688-9f2b5aae00be</ui_id>
+        <updation_source/>
+        <values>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</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=171a94bdc3e43210da7b9702b4013141"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=571a54bdc3e43210da7b9702b40131f0"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=571a54bdc3e43210da7b9702b40131f0"/>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=571a54bdc3e43210da7b9702b40131f0^sys_idNOT IN631a94bdc3e43210da7b9702b4013148,6b1a94bdc3e43210da7b9702b4013147,6f1a94bdc3e43210da7b9702b4013147,e31a94bdc3e43210da7b9702b4013147,e31a94bdc3e43210da7b9702b4013148,eb1a94bdc3e43210da7b9702b4013147,ef1a94bdc3e43210da7b9702b4013147"/>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>571a54bdc3e43210da7b9702b40131f0</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{4dd17c29-fbb6-4725-a0e8-d74136a6d823.reason_for_rescheduling}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-13 01:56:00</sys_created_on>
+        <sys_id>631a94bdc3e43210da7b9702b4013148</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-13 01:56:00</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>9af36aea-6dad-4fdb-b46f-9bad08be7f7b</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>571a54bdc3e43210da7b9702b40131f0</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{4dd17c29-fbb6-4725-a0e8-d74136a6d823.requestor_name}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-13 01:56:00</sys_created_on>
+        <sys_id>6b1a94bdc3e43210da7b9702b4013147</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-13 01:56:00</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>0ff968d6-aeea-486b-9b89-b75e94ec901f</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>571a54bdc3e43210da7b9702b40131f0</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{4dd17c29-fbb6-4725-a0e8-d74136a6d823.reason_for_rescheduling}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-13 01:56:00</sys_created_on>
+        <sys_id>6f1a94bdc3e43210da7b9702b4013147</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-13 01:56:00</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>dff70098-014c-4d5f-8621-630981ca8507</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>571a54bdc3e43210da7b9702b40131f0</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{4dd17c29-fbb6-4725-a0e8-d74136a6d823.new_return_date}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-13 01:56:00</sys_created_on>
+        <sys_id>e31a94bdc3e43210da7b9702b4013147</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-13 01:56:00</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>b46a1fbd-c68c-4c1e-a0b7-e311d703480b</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>571a54bdc3e43210da7b9702b40131f0</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{4dd17c29-fbb6-4725-a0e8-d74136a6d823.new_return_date}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-13 01:56:00</sys_created_on>
+        <sys_id>e31a94bdc3e43210da7b9702b4013148</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-13 01:56:00</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>69acbccd-9ab4-4362-b91b-c5be32e43a7c</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>571a54bdc3e43210da7b9702b40131f0</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{4dd17c29-fbb6-4725-a0e8-d74136a6d823.vehicle_request}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-13 01:56:00</sys_created_on>
+        <sys_id>eb1a94bdc3e43210da7b9702b4013147</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-13 01:56:00</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>f72812c5-c199-4b83-933b-19d89c9bde80</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>571a54bdc3e43210da7b9702b40131f0</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{4dd17c29-fbb6-4725-a0e8-d74136a6d823.veh_req_o_trk_num}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-13 01:56:00</sys_created_on>
+        <sys_id>ef1a94bdc3e43210da7b9702b4013147</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-13 01:56:00</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>2cb033bc-e56a-4ee6-9345-3cc9cea3b8de</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_flow_variable action="delete_multiple" query="model=571a54bdc3e43210da7b9702b40131f0"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>table_name</element>
+        <help/>
+        <hint/>
+        <label>Table Name</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_571a54bdc3e43210da7b9702b40131f0</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-13 01:56:00</sys_created_on>
+        <sys_id>1b1a94bdc3e43210da7b9702b401310b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Loaner Vehicle Request and Inventory" source="x_1079887_loaner_0">5f41d9a3c3803210da7b9702b4013135</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-13 01:56:00</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>request_item</element>
+        <help/>
+        <hint/>
+        <label>Request Item</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_571a54bdc3e43210da7b9702b40131f0</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-13 01:56:00</sys_created_on>
+        <sys_id>5b1a94bdc3e43210da7b9702b4013106</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Loaner Vehicle Request and Inventory" source="x_1079887_loaner_0">5f41d9a3c3803210da7b9702b4013135</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-13 01:56:00</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_571a54bdc3e43210da7b9702b40131f0"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_571a54bdc3e43210da7b9702b40131f0"/>
+    <sys_flow_trigger_plan action="delete_multiple" query="plan_id=571a54bdc3e43210da7b9702b40131f0"/>
+    <sys_flow_subflow_plan action="delete_multiple" query="plan_id=571a54bdc3e43210da7b9702b40131f0"/>
+</record_update>

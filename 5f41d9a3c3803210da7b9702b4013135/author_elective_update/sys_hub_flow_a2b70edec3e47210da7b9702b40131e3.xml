@@ -1,0 +1,620 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_hub_flow">
+    <sys_hub_flow action="DELETE">
+        <access>public</access>
+        <acls/>
+        <active>false</active>
+        <annotation/>
+        <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,labelCacheCleanUpExecuted=true,viewActivatedIn=naturalLanguage</attributes>
+        <authored_on_release_version>28100</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <compiler_build/>
+        <copied_from>5ac5d3a8c3603210da7b9702b4013179</copied_from>
+        <copied_from_name>Request Loaner Vehicle</copied_from_name>
+        <description>Once the request is submitted, we would like to automate the creation of a vehicle tracker as well as all activities associated with the request process such as approval and delivery. The flow should be triggered when the Service Catalog is submitted. A Vehicle Tracker containing information from the catalog item is automatically created. An approval to the Loaner Vehicle Approver group is attached to the RITM ticket. Once at least one approver approves, a Delivery task is then created and assigned to the Vehicle Delivery Group.  Once the delivery task is closed the RITM ticket needs to be closed.</description>
+        <display_name_after_preview/>
+        <flow_priority>MEDIUM</flow_priority>
+        <generation_source/>
+        <internal_name>copy_of_request_loaner_vehicle</internal_name>
+        <label_cache>[{"name":"Service Catalog_1.request_item","label":"Trigger - Service Catalog➛Requested Item Record","reference":"sc_req_item","reference_display":"Requested Item","type":"reference","base_type":"reference","usedInstances":{"1494ea87-20ae-49f4-ab23-7177bb23ccb5":["requested_item"],"c698cd67-54ea-41e1-b4ec-a06e305c8631":["record"],"3b9c6cd3-b7d8-4fd3-94c1-436b41f89717":["record"],"ec814562-15ec-4856-8925-facce9f8a76e":["ah_requested_item"],"e863dacd-011d-460e-a23b-d5743b124b57":["request_number"],"e3cbed32-f055-42e5-96ff-58b9db8853c4":["record"],"ee571db4-05f3-4c85-af73-c1b3a57c17fb":["record"]},"attributes":{"default_search_field":"number"}},{"name":"1f2f6eeb-d26c-4083-bb37-230b0b1b0caa.Record","label":"5 - Create Task➛Catalog Task Record","reference":"sc_task","reference_display":"Catalog Task","type":"reference","base_type":"reference","usedInstances":{},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"3b9c6cd3-b7d8-4fd3-94c1-436b41f89717.approval_state","label":"3 - Ask For Approval➛Approval State","reference_display":"Approval State","type":"choice","base_type":"choice","choices":[{"label":"-- None --","value":"","order":0.0},{"label":"Not Yet Requested","value":"not requested","order":1.0},{"label":"Requested","value":"requested","order":2.0},{"label":"Approved","value":"approved","order":3.0},{"label":"Rejected","value":"rejected","order":4.0},{"label":"Cancelled","value":"cancelled","order":5.0},{"label":"No Longer Required","value":"not_required","order":6.0},{"label":"Skipped","value":"skipped","order":7.0}],"usedInstances":{"9bb90c8d-243d-44eb-828a-ec019d73b674":["condition"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"{{static.d35dcb6cc3203210da7b9702b40131d8}}","label":"Loaner Vehicle Managers","reference":"sys_user_group","reference_display":"Group","type":"reference","base_type":"reference","usedInstances":{"3b9c6cd3-b7d8-4fd3-94c1-436b41f89717":["approval_conditions"]}},{"name":"e863dacd-011d-460e-a23b-d5743b124b57.record","label":"2 - Create or Update Record➛Vehicle Tracker Record","reference":"x_1079887_loaner_0_vehicle_tracker","reference_display":"Vehicle Tracker","type":"reference","base_type":"reference","usedInstances":{"1b2f1572-9232-43cf-906c-f9e2eb11f871":["record"],"8fd45c43-eef4-4d8f-8569-fb3ec73ffe98":["record"],"c698cd67-54ea-41e1-b4ec-a06e305c8631":["record"],"22b0b812-5b47-42e9-918a-ab67eea7b6ab":["record"],"ee571db4-05f3-4c85-af73-c1b3a57c17fb":["record"]},"attributes":{"uiType":"document_id","uiTypeLabel":"true","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"1494ea87-20ae-49f4-ab23-7177bb23ccb5.delivery_information","label":"1 - Get Catalog Variables➛delivery_information","reference":"","reference_display":"delivery_information","type":"multi_small","base_type":"multi_small","usedInstances":{"e863dacd-011d-460e-a23b-d5743b124b57":["delivery_information"]},"attributes":{"catalogType":"2","catalogTypeLabel":"Multi Line Text"}},{"name":"1494ea87-20ae-49f4-ab23-7177bb23ccb5.date_to_return_the_vehicle","label":"1 - Get Catalog Variables➛date_to_return_the_vehicle","reference":"","reference_display":"date_to_return_the_vehicle","type":"glide_date","base_type":"glide_date","usedInstances":{"e863dacd-011d-460e-a23b-d5743b124b57":["expected_return_date"]},"attributes":{"catalogType":"9","catalogTypeLabel":"Date"}},{"name":"1494ea87-20ae-49f4-ab23-7177bb23ccb5.date_needed","label":"1 - Get Catalog Variables➛date_needed","reference":"","reference_display":"date_needed","type":"glide_date","base_type":"glide_date","usedInstances":{"e863dacd-011d-460e-a23b-d5743b124b57":["date_requested"]},"attributes":{"catalogType":"9","catalogTypeLabel":"Date"}},{"name":"1494ea87-20ae-49f4-ab23-7177bb23ccb5.select_the_vehicle_that_you_need","label":"1 - Get Catalog Variables➛select_the_vehicle_that_you_need","reference":"x_1079887_loaner_0_loaner_vehicle_catalog","reference_display":"Loaner Vehicle Catalog","type":"reference","base_type":"reference","usedInstances":{"e863dacd-011d-460e-a23b-d5743b124b57":["vehicle"]},"attributes":{"catalogType":"8","catalogTypeLabel":"Reference"}},{"name":"1494ea87-20ae-49f4-ab23-7177bb23ccb5.requested_by","label":"1 - Get Catalog Variables➛requested_by","reference":"sys_user","reference_display":"User","type":"reference","base_type":"reference","usedInstances":{"e863dacd-011d-460e-a23b-d5743b124b57":["vehicle_requestor"]},"attributes":{"catalogType":"8","catalogTypeLabel":"Reference"}},{"name":"1494ea87-20ae-49f4-ab23-7177bb23ccb5.office_location","label":"1 - Get Catalog Variables➛office_location","reference":"cmn_location","reference_display":"Location","type":"reference","base_type":"reference","column_name":"","usedInstances":{"e863dacd-011d-460e-a23b-d5743b124b57":["location"]},"attributes":{"catalogType":"8","catalogTypeLabel":"Reference"}}]</label_cache>
+        <latest_snapshot/>
+        <master_snapshot/>
+        <master_snapshot_digest/>
+        <name>Copy of Request Loaner Vehicle</name>
+        <natlang/>
+        <outputs/>
+        <pre_compiled>false</pre_compiled>
+        <remote_trigger_id/>
+        <run_as>user</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <show_draft_actions>false</show_draft_actions>
+        <show_triggered_flows>false</show_triggered_flows>
+        <status>draft</status>
+        <substatus/>
+        <sys_class_name>sys_hub_flow</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-14 23:11:51</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>a2b70edec3e47210da7b9702b40131e3</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Copy of Request Loaner Vehicle</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Loaner Vehicle Request and Inventory" source="x_1079887_loaner_0">5f41d9a3c3803210da7b9702b4013135</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_update_name>sys_hub_flow_a2b70edec3e47210da7b9702b40131e3</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-14 23:11:52</sys_updated_on>
+        <type>flow</type>
+        <updation_source/>
+        <version>2</version>
+        <version_record/>
+    </sys_hub_flow>
+    <sys_translated_text action="DELETE" query="documentkey=a2b70edec3e47210da7b9702b40131e3"/>
+    <sys_variable_value action="DELETE" query="document_key=a2b70edec3e47210da7b9702b40131e3"/>
+    <sys_hub_flow_stage action="DELETE" query="flow=a2b70edec3e47210da7b9702b40131e3"/>
+    <sys_flow_cat_variable_model action="DELETE" query="id=a2b70edec3e47210da7b9702b40131e3^sys_idNOT IN6eb70edec3e47210da7b9702b40131e6"/>
+    <sys_flow_cat_variable_model action="DELETE">
+        <id>a2b70edec3e47210da7b9702b40131e3</id>
+        <name>Copy of Request Loaner Vehicle</name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-14 23:11:51</sys_created_on>
+        <sys_id>6eb70edec3e47210da7b9702b40131e6</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-14 23:11:51</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="DELETE" query="flow_catalog_model=6eb70edec3e47210da7b9702b40131e6"/>
+    <sys_hub_flow_input action="DELETE" query="model=a2b70edec3e47210da7b9702b40131e3^sys_idNOT IN22b70edec3e47210da7b9702b40131fb,aab74edec3e47210da7b9702b4013104"/>
+    <sys_hub_flow_input action="DELETE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>default_search_field=number,element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=reference</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>request_item</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="Reference">reference</internal_type>
+        <label>Request Item</label>
+        <mandatory>true</mandatory>
+        <max_length>32</max_length>
+        <model display_value="Copy of Request Loaner Vehicle">a2b70edec3e47210da7b9702b40131e3</model>
+        <model_id>a2b70edec3e47210da7b9702b40131e3</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_a2b70edec3e47210da7b9702b40131e3</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference display_value="" name="sc_req_item">sc_req_item</reference>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-14 23:11:51</sys_created_on>
+        <sys_id>22b70edec3e47210da7b9702b40131fb</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-14 23:11:51</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="DELETE" query="action_input=22b70edec3e47210da7b9702b40131fb"/>
+    <sys_hub_flow_input action="DELETE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value>sc_req_item</default_value>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>table_name</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">table_name</internal_type>
+        <label>Table Name</label>
+        <mandatory>false</mandatory>
+        <max_length>40</max_length>
+        <model display_value="Copy of Request Loaner Vehicle">a2b70edec3e47210da7b9702b40131e3</model>
+        <model_id>a2b70edec3e47210da7b9702b40131e3</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_a2b70edec3e47210da7b9702b40131e3</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>true</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-14 23:11:52</sys_created_on>
+        <sys_id>aab74edec3e47210da7b9702b4013104</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-14 23:11:52</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="DELETE" query="action_input=aab74edec3e47210da7b9702b4013104"/>
+    <sys_hub_flow_output action="DELETE" query="model=a2b70edec3e47210da7b9702b40131e3"/>
+    <sys_hub_alias_mapping action="DELETE" query="source_id=a2b70edec3e47210da7b9702b40131e3"/>
+    <sys_hub_trigger_instance_v2 action="DELETE" query="flow=a2b70edec3e47210da7b9702b40131e3^sys_idNOT IN7ab74edec3e47210da7b9702b4013138"/>
+    <sys_hub_trigger_instance_v2 action="DELETE">
+        <comment/>
+        <display_text/>
+        <flow display_value="Copy of Request Loaner Vehicle">a2b70edec3e47210da7b9702b40131e3</flow>
+        <generation_source/>
+        <name>Service Catalog</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-14 23:11:52</sys_created_on>
+        <sys_id>7ab74edec3e47210da7b9702b4013138</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-14 23:11:52</sys_updated_on>
+        <trigger_definition display_value="Service Catalog">c43a1011c36813002841b63b12d3ae15</trigger_definition>
+        <trigger_inputs>H4sIAAAAAAAA/61TTW/bMAz9K4FOG5CDk6zNktswoECAbgWarpdiMGSJcoTJkifJbr2g/32kPxK3M4YB3U2iyMfHx6eHIzM8A8O27LaysyvjHmc7y+ZM2wjecnPXlICP4uC0AIx3h2sdIts+HJm656aihIyLH7l3lZWYpK5HmIowtZ2dM2bvJChemfiecncFzwmBznswICJItlXcBMDItzC+fdEhaJv3gef5iIByHv5O4GXGG9p+n7OCW8mj8805ybviDorS8AinoPMSPNsukmTOaiK6b8JOdl0tL6i/r2xKDFNNstf9NHiUOiBYc3+OiIM20oNF5ZFCyT0iRMI/vnrS1OIy2SRivdys18tktUoSdZEpoYRYf1wkl4uLDQJOr36SWHzlg/Fk8BTBypFgf6rjgcsba86BAxqsm6rgT0H/QvAPCeUpwDFEP/HpmvZqDEIQi9A60Py71eopr/aDJGSmKawXrqmnzDZIQb7ou33+/wQXbya4JIKddDdl1A7Nwla0Wp4ZqglN6BbuQWBJGr3OcyzEImeqwn6d8kXPfuTSKuC2oCRH0IqH77E/uMfbYZ1X2raU+kfjBDenG4/YOasi6XdkXNYcK8jR0WOP59YV6c+KKtp/MvRK24koIQivy/hJRF3D6dP+BvLQA67rBAAA</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>service_catalog</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="DELETE" query="flow=a2b70edec3e47210da7b9702b40131e3^sys_idNOT IN32b74edec3e47210da7b9702b4013134,36b74edec3e47210da7b9702b4013135,7eb74edec3e47210da7b9702b4013132,a2b74edec3e47210da7b9702b4013131,f2b74edec3e47210da7b9702b4013136,f2b74edec3e47210da7b9702b4013137,fab74edec3e47210da7b9702b4013136,fab74edec3e47210da7b9702b4013137"/>
+    <sys_hub_action_instance_v2 action="DELETE">
+        <action_type display_value="Ask For Approval">f8f2e9920b10030085c083eb37673abd</action_type>
+        <action_type_parent display_value="Ask For Approval">bae0a1120b10030085c083eb37673a92</action_type_parent>
+        <attributes/>
+        <comment>Send an Approval to the Loaner Vehicle Managers group</comment>
+        <compiled_snapshot>f8f2e9920b10030085c083eb37673abd</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Copy of Request Loaner Vehicle">a2b70edec3e47210da7b9702b40131e3</flow>
+        <generation_source/>
+        <order>3</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-14 23:11:52</sys_created_on>
+        <sys_id>32b74edec3e47210da7b9702b4013134</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-14 23:11:52</sys_updated_on>
+        <ui_id>3b9c6cd3-b7d8-4fd3-94c1-436b41f89717</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1YXW/iOBT9KyjPlHUICYG3qqirrnZnJNqdl1JFjn0DHpmEiZ3OsIj/vjexQzLQMrBiHrqdl0q+vtc593COP/q4cQR3xs4wTPowGvVJ7BLiERL6jIQexN4wGHqUEafrpHQJmJkDy3KO42cqizKw2dxD/iwYdG6opjKbR24vhy8FKB0JDcvtFpO5UCtJ159sDUbYQkieQ+qMH5+6zormuLyG3Blv9qZOxSdpDBJTpzXAfcB6vSrHPGPFElIEVwf/tJUTO9O5m+AMFpVwSNeBbxpSDogjoVJB11nSlFOd5WtnrPMCAzlQ/jGV613GQqTa9Lmk35T4Bz/s9cu8BLAxZjnYDSPLjwknEyTyHldmush3dGVIsTKUcEhoIfVNO2YSPq60yFJTomks6+pMFsv0gyHE2S3Q+jkKhSBgVfZZIjdtJfeL7Ou0Bnkr0ooR26LMGJW7EdU6F3GhSzgbByRUFC/paiXSebTKs2dRFSOUZW8ucdBLZPYVv6nEPO1RVuLuIau0d4vxSRX+RHNRNvEXLoPF266j1upGUqWaVpDD6EtRIjGN2RaiigVDQVnHcrHS1/iVZ7CYt12r/Zgd1RZrpGSWa6SvWIRKr1R+qPGp8QDwzp2ZP0/xJ6CqFf9gYe2htHqvhlE1973cq7LOBzNh1e4eV7uNNHI3OnlB7SF5Q2q3bb15uf9I6TAIPB//DBOPuH2XhBCEIRsRysIg8AdeoyFEgD1QifqmCtduNH+BzfwEGLW0ry2OzrTG8SpAK3eFP0w635P6fR20Mu+fKfPXd3U3eE9CL8TDHssmcsDzz3FE+bm/U4H76l2po6AfByMS8iuekPhqEHr+FWVAriBwffB5wHzX+wkuIu6xnZmHL4g0ESDbd6Z64tBMrZnzTHUCqgNT3VpYr8G1lqqGL50gVf3eCXI5a4WEvCVvvacrEzsqNmgdJJ+zIk+POCBaCFUp41UntDLOc8QJIGtH/GFQ7htiH/x/8YP3yw//fz8M/KNSa13Od6pmWcpFiVi1XGF2ZlBT+AxMq2spf3/cbJSmWrAe93zO4oAxr088vDZxOoxHQ9KPB8T1XB5ut0+HLrrAiue57gQqdi/1QoL6ETXWc819zxa1fdfcEu2k9d7gUm/3N2a99/KeYUe1lowabfECCaK6/XjfzBwDe+aMZ06apTBzujOnzIpKcVVhzEBwu4kqttlstyZS5NQu4LaGTTWna1VlKrYAjtqsot9FosoMNn6J/5SdwEntv0kBnYkh5ZCm+jlV4zS8iIMz794mVCv99iDaZ59/sbNv8Mt+l3g8RbvnBR5suPtd0JNP/wJNIz+pSxYAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="DELETE" query="source_id=32b74edec3e47210da7b9702b4013134"/>
+    <sys_hub_action_instance_v2 action="DELETE">
+        <action_type display_value="Create Catalog Task">af51fd0e73141300612c273ffff6a785</action_type>
+        <action_type_parent display_value="Create Catalog Task">f597c41073081300612c273ffff6a767</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>af51fd0e73141300612c273ffff6a785</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Copy of Request Loaner Vehicle">a2b70edec3e47210da7b9702b40131e3</flow>
+        <generation_source/>
+        <order>5</order>
+        <parent_ui_id>9bb90c8d-243d-44eb-828a-ec019d73b674</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-14 23:11:52</sys_created_on>
+        <sys_id>36b74edec3e47210da7b9702b4013135</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-14 23:11:52</sys_updated_on>
+        <ui_id>ec814562-15ec-4856-8925-facce9f8a76e</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1YW4/aOBT+KyhPuxLLJoSB6by1M0Kq1G2loWIfShU5yQlYdS61HSiL5r/vcWxDuEwGWqhYbfOW42P7O5fv2MefVg6NnTuHJDdeErsw8L2e57tu3+tG3YGf4Ncng9tbp+1kJAWlOQskCRkE1X/bmRNWKrmIUC6+oCSmomBkOd4biGaUxRwy5+7T57ZTEI4rSODO3Wpn6FhIjITAUPWjAtR6rwE9g1MuCyXek707tEbOY4XLbTvwTUIWAwJKCBPQdlKSxUTmfLmWcCDxh4yhQPIS/2c0k7igo3S/CfoPbnvrKrUE0MII9Nj6NzD+0uLkgUgywoUiWXKjGs1yGoHQvokhISWT93WZVvhQSJpnekplppmdszLN3muvOOsF9sNjBh6eC18pECsUyh3KQGN9Mprli0drzJBmlefMIMsjwtZ/REpOw1Iq2Jh3IhARp4WFWinhNsAgxQ2ClBQFzaZBwfM5rRZFU9LOlOFPJ2H5AsEIOs06JFJ2dzAqpDNE+UMlHhNO1cp/4TI4GXdnak5lDoqFygUMl/PUdsRS3DMixMZHGJzga6mga48ZowPtXjWlQv4ad56Dse+pbbg08JsSl7hbOcrhawlCQhxQCWmNT6vVCPgcw9q6R8NYPg28jlGuVJ+e9ql2MseOgGo59miBtt5qoA02GK5tMn6bao81uWGa18w0TawN0YzGAab53W2mYbwRngV2iHR7hv10Cp6DW8kICI9mQwpMBTYr01Bn/RbnLsWtHKMSxDwvCmP0hajlDxrztb+VlmKWc6kMqRZUcdmw611OMuCtMcxohGX/D/21HoDhrnzZ+njwKDty1mkcPMImy8GRsgi3q1vUbK9hosAkyKY7NBxZoeFg98TT7nkSel3Xvd4T7/xH2WVodYGTqTnVoq10SlQpETXOIA4EWRk65XlZTErX9ePVxLJk4txNdiliqTFx2hO9UKXVuwE3Tvpu5Pddv+u5MRmErwZuN+y5nu95ryp1ND6g8ZH6B07Dq8d74ln9cvBsnRja0B2Ipr0HQ4o+kBDo6O7chc1ga2wGTYXwz1Yh+jd7FWJz0TxUKMwlyJbYKyga+k7yn68ZNCtKKTrb7dILdSRpTMWwu5V5C0JlrYp4+0StLgun0uEIDJYOf2sEe5AMFcI8Z0CyXQ4gqD+Hpicx+d87W/73rvd4NNE43A2awf/p+flCztVeSdblNTLN2053d4be7QgwbLee2yq63cI9B/b0Nu7mbAQ50MchuqY+bse2KzghfryL069RP6eHw/ZhEYhq/wu+jYSNSVt7v7O5ODc4xXnZcwQQyx6bWOMakgaQtuVipZiFZfQF5A5vRmqk9cYOGer0f3Vf3/+QmGD5Qt9t4hBkAJUnL/6sSLOIlTEEKdpIOU5fYwC5fmTUNtdWBx4suF5irSLykmN4rCtVqQvyysdozcKxxMKhRbLZ5bffz0jTz/8C4VgyXBAYAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="DELETE" query="source_id=36b74edec3e47210da7b9702b4013135"/>
+    <sys_hub_action_instance_v2 action="DELETE">
+        <action_type display_value="Create or Update Record">ab575ae253b3230034c6ddeeff7b12f1</action_type>
+        <action_type_parent display_value="Create or Update Record">e057d2e253b3230034c6ddeeff7b1261</action_type_parent>
+        <attributes/>
+        <comment>Open - Pending Release</comment>
+        <compiled_snapshot>ab575ae253b3230034c6ddeeff7b12f1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Copy of Request Loaner Vehicle">a2b70edec3e47210da7b9702b40131e3</flow>
+        <generation_source/>
+        <order>2</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-14 23:11:52</sys_created_on>
+        <sys_id>7eb74edec3e47210da7b9702b4013132</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-14 23:11:52</sys_updated_on>
+        <ui_id>e863dacd-011d-460e-a23b-d5743b124b57</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1WyW7bMBD9FUNn25C3yPGtSJBTmwBN4EvaECNxZBOlSIWkHKuG/71Da7HruouBoEWB3MRZ3rxZyNHjJhA8mAXDaBJNAIeTUTwajsJwNE4uOEdM0ygeDNNx0A0UZEiWDmKJbHfoBiuQhReu2SCMLqfTiEkNCg0L2QqXIiFLZyD5goaMubC5hHJe+8wrg85Da5AsheQGVTB7/NwNcjAUxJFmtjlS/SllCTFKMn3wnDu3FedTebgyPyl7fwpAG+5Jhd0A1w4VR2KTgrTYDTJQHJw2ZTBzpiCBQeB3SpatxVIoR4CBt11b8ZXCTkNvlyKll2Cla4+sLlolTq/BwT0hJ64wtWmy1CJBWxWGYwqFdFeHssrgLndCq8pll2btrWWRqduqJEEL0PSIJIUlEpj7PD3zOo30fqlfPjYsb4TalaRWSp2AbE/gnBFx4TyfTVCIhxO1rqRNtX3pSIgSM4rJMshzoRYsN3oldnGIdtZfSDr0U6lfiJ8VC9WHxOfYpw5A/4bk1zvxHIzwsT4QDDlvu4Et7ZUEa/dpU73Zc+FJV0Wo02VVxbxLYkTu3lGAFdaZbbvN3Yl/OYiwn7lUoOT24N4YfC7QOqaKLEbzqSBnvtnco1lRyzpXlIjUCzboN3bCYbbdPjV3qxbr1nMwvhwjTKPeMATsjS/TcQ/i4agXDaIopo8kiScNGHIWl3uwsyAs9SZxzC1xf8+X4FipC6YQOcFSF1qCyM9C37l6mB0QrnOKRWwN0tQr5rXnwznd+B+QJnQ/q35qzkLUaUr9YY2vzxYlTYYpmVCpNtn5kKcACBc4F/4TJKOZ99fBVrDtDFgHrqiFfmz9TTHUHrD4VL+939loMvrxMX4bxLdB/DeDeObS//1b2yz9m+axPX58m2WPGd0A6kj1GB8t/FrZmdfKeukPXmvpX0zC8H/a+1Vmr7D2j6v+F1c/BcstGscq6ybc+X8EB/8uP/k3+PwNBKFi/VkLAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="DELETE" query="source_id=7eb74edec3e47210da7b9702b4013132"/>
+    <sys_hub_action_instance_v2 action="DELETE">
+        <action_type display_value="Get Catalog Variables">330ba3abc31013002841b63b12d3aee8</action_type>
+        <action_type_parent display_value="Get Catalog Variables">22f0b88cc3c632002841b63b12d3aeff</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>330ba3abc31013002841b63b12d3aee8</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Copy of Request Loaner Vehicle">a2b70edec3e47210da7b9702b40131e3</flow>
+        <generation_source/>
+        <order>1</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-14 23:11:52</sys_created_on>
+        <sys_id>a2b74edec3e47210da7b9702b4013131</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-14 23:11:52</sys_updated_on>
+        <ui_id>1494ea87-20ae-49f4-ab23-7177bb23ccb5</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1W247bOAz9FcPPRuBbMp687U4xQIF2CzSLeSkKQZbpiVD5UklOmg3y70vZsuOJk8wM0BbdRR9NkeI5JI/oT3uXZ+7STXM/pRFNWRT4QeT7YRIH6SJKgzCLKAB1PbekBaCnhK8NKA0Z4RoKtG+oaMzBfr8CueEMnDuqqageSTCzzq3r4YDOGVe1oLsHG4MWtuYik1C6y0+fPbemEtNokO5yf3L0UpyCpiDQddWkBdcI1PnYobjCQe/qzp4D5mNgTe/sVR9H9kpmBp3vufBNQ5kBwsqpUOC5BS0zqiu5c5daNmiQQLMPpdgNHmte6o52Qb8p/g8mjUJvlHfpKkYQXg9sOCG2ci0ai9552znlb7DgK0zJdCOHslbYCtWVLoOcNkLfjW2dw4da86rsQjRNRR9diaYo/+qq5Q4XjNrWKIQEtSmAoWT55at1tR2qdc/Ltlb2UFSMipErUMnW9xyEaWzZFCn6ei7VWvK00Qbn3gUBBSYgBa1rXj6SWlYb3l6KGIvZo8CPWS6qLYJR/LGcUWYIzbAPdHaP9jet+YFKbti9x2vaLBV2hWSyqmtL2jTMPXiu2qk7QZU6cscWkK+NQd5VwnImXdlMCJO81n9g4g0M9DqjoXAybGg5E3A4HLxeium1Ec+D4xjjdTgSGgizgjtRZO7HEQOfmpuiMPAzepPe3vhhGuPFwW081aMdLeddRUuQzgOsORPwepU+T6FX6d+WQ/9otDOtHFSS0zfNWYFWz7N+vYaDH6ZhTXCOngBUBC8mG0uJqI7SOXk/X4j/hd5Nrp+ldq7wTS0qnJmWMxn3qhU+6hWJYFcMxKNxjfmIbErNCyCtqggvSVWrDYftd380hhfg5rp8bo5a6Cesnys1Uj/cJhFbxBfUH2ZLM5ZIxlSQlLD1qJ/cxmEcsmh+JiCgk4BknkUJXMoQ+5OALIiD+cKH8xmyeBIQZck8ppdesPkU0iKI4mSRXHrypqTTYBEn9FIAY5MAf8HmPjUczgXQCaTpI/u7Mb9KY1631V4gy36r9W/4w0iXVyRrV5cSjVqnDfsC+mR5rcyJ82d/ZPdXeH1/WctLFlgQ+r7/dIdd2E7/1fXzdNHgQsjxHwJrd+wDzgS0lXTbEEz6o9bRi9YKDl3JRIOeBZaCS8wyQDW/AYObKc0IBEiylV2mwaWWGCM35rdDANMtyX7vVY1kdi+i9VQj32+5ff4XJ3QOEWsOAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="DELETE" query="source_id=a2b74edec3e47210da7b9702b4013131"/>
+    <sys_hub_action_instance_v2 action="DELETE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment>Once the Task is closed, Set the Request Item to Closed Complete.</comment>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Copy of Request Loaner Vehicle">a2b70edec3e47210da7b9702b40131e3</flow>
+        <generation_source/>
+        <order>6</order>
+        <parent_ui_id>9bb90c8d-243d-44eb-828a-ec019d73b674</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-14 23:11:52</sys_created_on>
+        <sys_id>f2b74edec3e47210da7b9702b4013136</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-14 23:11:52</sys_updated_on>
+        <ui_id>c698cd67-54ea-41e1-b4ec-a06e305c8631</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+WUzWrjMBSFXyVobYwdp6HNbkgIFDotJEM2nWJk6ToRyLIryWkzIe8+17bsmKR0UugmjHe6P9K5x5/0vCeCkwkZAQ/Cu3DMojCKhkEwvB2FyThKwiGPKEBIPKJoBlipgeWa43pLZVkF9vsl6K1gMJhSS2W+jkNfw2sJxsbCQnY4YDEXppB0t3I9GGEbIbkGRSbPLx4pqMbtLWgy2Z+kLtUnaQISSxetwFPBdldUa56zMgOF4trgg+ucuczgfoYZbKrkhIFH4N2C4oBCUioNeCSjilOb6x2ZWF1iQAPlT0ruuoqNULYZNKPvRvzBk0dBVZcCTsacCd0ydgY14XSGTi5xZ2ZL3fmVo8em8YRDSktpp/1YU/BUWJGrpsXSRLbduSwz9dg4QroNev+jNCgCimrOSnkzVrrc5G+LVuRcqNoSN6LMGZXdilqrRVLaSs6egITa44wWhVDruND5VtTNKCXz1xIXfirzNzzTiLXyKat0++gq9ecYn9XhFdWiGuInboPNB4+YnZlKasxxFPQwfi0rJc1gboS4dqG2IK5JqJqZFoX9gUdtwQk/eO4GJDefEcbujkD19jzeAsNihL4G/hz3RXMdgA/um/zX4L9AWgv/r/qXfyzV8X8We+j3Dh6bhKP/5tvov70m+t0YV4//v6APhp8+qz2Sas5NH3hLLfwugyDi0TnxJ9mv8X6Bqpb3uQDJzQcyW9ghQ1kW4kb2CfAuOVi5ZPfkfxv14Tiovyti/795+V/+AviWizf9CAAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="DELETE" query="source_id=f2b74edec3e47210da7b9702b4013136"/>
+    <sys_hub_action_instance_v2 action="DELETE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment>Set the Request Item to Closed Incomplete.</comment>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Copy of Request Loaner Vehicle">a2b70edec3e47210da7b9702b40131e3</flow>
+        <generation_source/>
+        <order>9</order>
+        <parent_ui_id>5e429928-16d7-4261-944c-7c6da3f6bf89</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-14 23:11:52</sys_created_on>
+        <sys_id>f2b74edec3e47210da7b9702b4013137</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-14 23:11:52</sys_updated_on>
+        <ui_id>e3cbed32-f055-42e5-96ff-58b9db8853c4</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+WUzWrjMBSFXyVobYwdp6HNbkgIFDotJEM2nWJk6zoRyLIryWkzIe8+15bsmKR0UugmjHe6P9K5x5/0vCeckQkZAQvCu3CcRmEUDYNgeDsKk3GUhEMWUYCQeETSHLBSQVoohustFVUd2O+XoLY8hcGUGiqKdRz6Cl4r0CbmBvLDAYsZ16Wgu5XrwUi64YIpkGTy/OKRkirc3oAik/1J6lJ9giYgsHTRCjwVbHZlvWZFWuUgUVwbfHCdM5cZ3M8wg021nDDwCLwbkAxQSEaFBo/kVDJqCrUjE6MqDCig7EmKXVex4dLYQXP6rvkfPHkU1HUZ4GSpM6Fbxs4gG85m6OQSd05NpTq/CvRYW08YZLQSZtqP2YKn0vBC2hZDE9F2F6LK5aN1hHQb9P5HpVEElPWctXI7VrbcFG+LVuScy8YSN6IoUiq6FTVG8aQytZw9AQGNxzktSy7XcamKLW+aUUrurwUu/EwUb3im5mvp07TW7aOr1J9jfNaEV1TxeoifuA02Hzyid3oqqNbHUdDD+LWqldjB3Ahx40JjQdyQUDenipfmBx61BSf84LkbkNx8Rlh6dwSqt+fxFug0Rugb4M9xX9jrAGxwb/Nfg/8CaS38v5pf/rFUx/9Z7KHfO3i0CUf/zbfRf3tN9Lsxrh7/f0EfDD99VnskNZzrPvCGGvhdBUHERufEn2S/xvsFqlre5xwE0x/IbGGHHGUZiK3sE+BdcrByye7J/zbqw3HQfFfE/n/z8r/8Ba+kJ6H9CAAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="DELETE" query="source_id=f2b74edec3e47210da7b9702b4013137"/>
+    <sys_hub_action_instance_v2 action="DELETE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment>Update the Vehicle Status of the Vehicle Tracker record to Out on Field</comment>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Copy of Request Loaner Vehicle">a2b70edec3e47210da7b9702b40131e3</flow>
+        <generation_source/>
+        <order>7</order>
+        <parent_ui_id>9bb90c8d-243d-44eb-828a-ec019d73b674</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-14 23:11:52</sys_created_on>
+        <sys_id>fab74edec3e47210da7b9702b4013136</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-14 23:11:52</sys_updated_on>
+        <ui_id>8fd45c43-eef4-4d8f-8569-fb3ec73ffe98</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VVXU/bMBT9K5Wf28pp+kXfJiqkSQwkQH1hKLqxb6g1x8lsp9BV/e+zEyetALEi8YLWN9/Pc07vae93RHCyIGPkNDqLpiyO4nhE6Wg+jtJpnEYjHgNiRPpEQY6uUiMrNHfvDcjKB3Y7nE9jDowPaBTxwXhKcQCjOB3wyWzsR4zTyWzY9O33rpMLU0rYrsIAF2FrIblGRRb3D31Sgna7LGqy2L1InQpWQorSld60aF+it9vSv3nBqhyVTUQbvAydy5DpfV+6jGvycCLaJ/hsUXF0QDKQBvskB8XBFnpLFlZXLqAR+LWS265iLZRtiObwbMQft3lMfV2GjhkLInTPJAjUhLMlWLh1k5mtdKdXIRiaRhOOGVTSnh/HmoLr0opCNS0WUtl2F7LK1VWjCOkGHH0flXEgsPQ8PfKGVna7Lp5uWpAXQtWSBIqyYCC7F1irRVpZD2dHUGKtcQ5lKdRjUupiI+pmByUfPkr3GGayeHI7jXhUQ2Ae99CpCsMLF1/W4RVo4Un8cGNc875PzNacSzDmQMVpmPyuPJKGWKCQ1CrUEiT1JfhmpkVpv7lVGwzA9/1gh3Ty3oWxs8NBHc08WOI5iejsbD6fJbIAhTqhyQbXgrlKq4H9cuhfuWDVFPTuuoKPmeIEyK0p7upTeJtC8MWr2OVxb++qSQRXTD7NFfOv5IpA48vb4l9moKN3f26PLqm+f3NkhPbqjQVbmZ8VpTEvKr83yQRK/toGJ3R8zBcnoG99ceEXmDfotKbA3EG1mDT0XhgjJHurkOz+Mj7NHdGU1p8v5JH/5p/j4S9doNXzSgkAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="DELETE" query="source_id=fab74edec3e47210da7b9702b4013136"/>
+    <sys_hub_action_instance_v2 action="DELETE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment>Update the Vehicle Status of the Vehicle Tracker record to Returned to Warehouse and Tracker Status to Cancelled</comment>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Copy of Request Loaner Vehicle">a2b70edec3e47210da7b9702b40131e3</flow>
+        <generation_source/>
+        <order>10</order>
+        <parent_ui_id>5e429928-16d7-4261-944c-7c6da3f6bf89</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-14 23:11:52</sys_created_on>
+        <sys_id>fab74edec3e47210da7b9702b4013137</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-14 23:11:52</sys_updated_on>
+        <ui_id>ee571db4-05f3-4c85-af73-c1b3a57c17fb</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VVXU/bMBT9K5Wf2ypp+kXfJiqkSQwkQH3ZmHVj31JrjpPZTqGr+t93kzihAsRA4gUtb75fPufknuT7ninJFmyMMopP4qlI4iQZRdFoPo7TaZLGI5kAYsz6zECGVGlR5FbSeQu6rAL7Pc6niQQhB1Ecy8F4GuEARkk6kJPZuBoxTiezYdN3OFCnVK7QsFuFARQRG6WlRcMW32/7rABLd3m0bLF/knorWA0paiq9atE+Re93RXWWuSgzNJ6rNngeOpch0/u6pAw1VXDiqM/wwaORSEDWoB32WQZGgs/tji28LSlgEeSl0buuYqOMb4hm8ODUH7p5HFV1ayRmIojQHXkQqAmvl+DhmiYLX9pOr1wJdI0mEtdQan96HGsKLguvctO0eEh1253rMjMXjSKsG3D0PkpHILCoeFbIG1rr601+f9WCPFOmliRQ1LkA3Z3Ae6vS0ldw9gw11hpnUBTK3PHC5ltVNxOUbHin6TBc6/ye7nTqzgxBVLiHpCoMzyi+rMMrsKoi8Y3GUPOhz9zOnWpw7pEKach/lxWShligwGsVagl4vQlVs7Cq8F/oqi0G4Id+sEM6eW3DxMnjQh3NfLTEA4+j2cl8PuM6B4OWR3yLGyWo0lsQvwj9MxesmoLeTVfwPlO8AXJript6FV6mEHzxLHZ+3Nu7aBLBFZMPc8X8M7ki0Pj0tviXGaLRq5/bo02q998dGSFsO3cefOl+lFGUSAEkk9Yof7aeOM5apPdpUHKf83uwuMlJ9edu+bjB73PZG7RoXXamUEv3gjitxTAjRh55I9YTm4VkbxWS3Q/ow7wWT6P6+USO+2/+Q7d/AcIWPISYCQAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="DELETE" query="source_id=fab74edec3e47210da7b9702b4013137"/>
+    <sys_hub_sub_flow_instance_v2 action="DELETE" query="flow=a2b70edec3e47210da7b9702b40131e3"/>
+    <sys_hub_flow_logic_instance_v2 action="DELETE" query="flow=a2b70edec3e47210da7b9702b40131e3^sys_idNOT INaeb74edec3e47210da7b9702b401312f,e6b74edec3e47210da7b9702b401312e"/>
+    <sys_hub_flow_logic_instance_v2 action="DELETE">
+        <attributes/>
+        <block display_value="">3a7e4874c3a43210da7b9702b4013190</block>
+        <comment/>
+        <connected_to>9bb90c8d-243d-44eb-828a-ec019d73b674</connected_to>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Copy of Request Loaner Vehicle">a2b70edec3e47210da7b9702b40131e3</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="Else">1f781bf3c32232002841b63b12d3aee6</logic_definition>
+        <order>8</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-14 23:11:52</sys_created_on>
+        <sys_id>aeb74edec3e47210da7b9702b401312f</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-14 23:11:52</sys_updated_on>
+        <ui_id>5e429928-16d7-4261-944c-7c6da3f6bf89</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/6tWyi8tKSgtKQ7JdywuzkzPU7KKjtVRyswDiUHYZYlFmYlJOalQbkpqcmZxZn5eCEjME0ldSmVeYm5mMrJQeX5RdlpOfjlCrBYAD1ouqHEAAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="DELETE">
+        <attributes/>
+        <block display_value="">1072e3e8c3a03210da7b9702b4013170</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Copy of Request Loaner Vehicle">a2b70edec3e47210da7b9702b40131e3</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>4</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-14 23:11:52</sys_created_on>
+        <sys_id>e6b74edec3e47210da7b9702b401312e</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-14 23:11:52</sys_updated_on>
+        <ui_id>9bb90c8d-243d-44eb-828a-ec019d73b674</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1VXU/bMBT9K5WfQ+V89PMNgZiQYEgr4mWg6MZ2WmuOndkOkFX977tO0hZtTAONx73Fx9f3nnN6j7olpvF1492tOXVOrjVZfn2IiNQBw+8tKZV5ujJryS6186CZWLXukpMlocmU8RIoS4GmSUw5zIrFjCZFRuM0zlISEQ2VwEpmNJdeGp13QEQeQTXh4rSurXkUfFS0o2vQsBbWjT5Z09RYxKWrFbR3b6llG6m4FQP7GizO8cKS5faXKxmYlxTKeMFilibTNKE0mWdxMU2LOOEpCAjMFRRCYenZnvroqkP+rMm3dcCdt1Kvh/PV0GW1B43lgVVMIyKevdBcIJ8SlBMRqUBz8Ma2B8QK4DdaHYGN1B7bkVD87OQPHJhMJqGwFCiRif7ycMwHD3u4PAcPSKVhvrFDKdsYyYTrzeGihEb5s5dYX3BTB6n9Ew+F2r82qqn0594Rcmiw/8kQaRySEHVQGqgPOsrVxjx92bO8kLpzZbhUhoE6nMCjd0XjA58tEUpU2CivoK7R0TyshOweI5dqvFZ4GIeNxaFhm8fAAvExGgvjC8TPO/gOrAwqrrENPu5pFuAky7vNx3ZokyC7iLjWnSlw7igS3c2/N4FiL3kQl/f+hCfMytqf4uRHMejYRR8bpBcZ2m7TYsGwQ3pSzPj8JCvxa5Gx+CRLp0UWl/PFLJ6NoYsPqBxne7Hb3TeUphyGUP0et49q+75kLmBSTmI6eT2Z2fS1ZL5uz3vimPwljmEX3phGSun/OP5zHKXL+xAN2rrhH5jGhxCffubBayYdUrsN2OX+3y9ctLhcIbNH6MnYb0HUEdv9BEkgNqNHBwAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="DELETE" query="attached_to=a2b70edec3e47210da7b9702b40131e3"/>
+    <sys_hub_flow_variable action="DELETE" query="model=a2b70edec3e47210da7b9702b40131e3"/>
+    <sys_documentation action="DELETE">
+        <element>request_item</element>
+        <help/>
+        <hint/>
+        <label>Request Item</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_a2b70edec3e47210da7b9702b40131e3</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-14 23:11:52</sys_created_on>
+        <sys_id>2ab74edec3e47210da7b9702b4013103</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Loaner Vehicle Request and Inventory" source="x_1079887_loaner_0">5f41d9a3c3803210da7b9702b4013135</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-14 23:11:52</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="DELETE">
+        <element>table_name</element>
+        <help/>
+        <hint/>
+        <label>Table Name</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_a2b70edec3e47210da7b9702b40131e3</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-14 23:11:52</sys_created_on>
+        <sys_id>e2b74edec3e47210da7b9702b4013109</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Loaner Vehicle Request and Inventory" source="x_1079887_loaner_0">5f41d9a3c3803210da7b9702b4013135</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-14 23:11:52</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="DELETE" query="name=var__m_sys_hub_flow_input_a2b70edec3e47210da7b9702b40131e3"/>
+    <sys_choice action="DELETE" query="name=var__m_sys_hub_flow_output_a2b70edec3e47210da7b9702b40131e3"/>
+    <sys_flow_trigger_plan action="DELETE" query="plan_id=a2b70edec3e47210da7b9702b40131e3"/>
+    <sys_flow_subflow_plan action="DELETE" query="plan_id=a2b70edec3e47210da7b9702b40131e3"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</application>
+        <file_path/>
+        <instance_id>b85c6ad51b060ad032182f8dee4bcb3f</instance_id>
+        <instance_name>dev265236</instance_name>
+        <name>sys_hub_flow_a2b70edec3e47210da7b9702b40131e3</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sys_hub_flow"&gt;&lt;sys_hub_flow action="INSERT_OR_UPDATE"&gt;&lt;access&gt;public&lt;/access&gt;&lt;acls/&gt;&lt;active&gt;false&lt;/active&gt;&lt;annotation/&gt;&lt;attributes&gt;browserActivatedIn=chrome,integrationActivatedIn=standalone,labelCacheCleanUpExecuted=true,viewActivatedIn=naturalLanguage&lt;/attributes&gt;&lt;authored_on_release_version&gt;28100&lt;/authored_on_release_version&gt;&lt;callable_by_client_api&gt;false&lt;/callable_by_client_api&gt;&lt;category/&gt;&lt;compiler_build/&gt;&lt;copied_from&gt;5ac5d3a8c3603210da7b9702b4013179&lt;/copied_from&gt;&lt;copied_from_name&gt;Request Loaner Vehicle&lt;/copied_from_name&gt;&lt;description&gt;Once the request is submitted, we would like to automate the creation of a vehicle tracker as well as all activities associated with the request process such as approval and delivery. The flow should be triggered when the Service Catalog is submitted. A Vehicle Tracker containing information from the catalog item is automatically created. An approval to the Loaner Vehicle Approver group is attached to the RITM ticket. Once at least one approver approves, a Delivery task is then created and assigned to the Vehicle Delivery Group.  Once the delivery task is closed the RITM ticket needs to be closed.&lt;/description&gt;&lt;display_name_after_preview/&gt;&lt;flow_priority&gt;MEDIUM&lt;/flow_priority&gt;&lt;generation_source/&gt;&lt;internal_name&gt;copy_of_request_loaner_vehicle&lt;/internal_name&gt;&lt;label_cache&gt;[{"name":"Service Catalog_1.request_item","label":"Trigger - Service Catalog➛Requested Item Record","reference":"sc_req_item","reference_display":"Requested Item","type":"reference","base_type":"reference","usedInstances":{"1494ea87-20ae-49f4-ab23-7177bb23ccb5":["requested_item"],"c698cd67-54ea-41e1-b4ec-a06e305c8631":["record"],"3b9c6cd3-b7d8-4fd3-94c1-436b41f89717":["record"],"ec814562-15ec-4856-8925-facce9f8a76e":["ah_requested_item"],"e863dacd-011d-460e-a23b-d5743b124b57":["request_number"],"e3cbed32-f055-42e5-96ff-58b9db8853c4":["record"],"ee571db4-05f3-4c85-af73-c1b3a57c17fb":["record"]},"attributes":{"default_search_field":"number"}},{"name":"1f2f6eeb-d26c-4083-bb37-230b0b1b0caa.Record","label":"5 - Create Task➛Catalog Task Record","reference":"sc_task","reference_display":"Catalog Task","type":"reference","base_type":"reference","usedInstances":{},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"3b9c6cd3-b7d8-4fd3-94c1-436b41f89717.approval_state","label":"3 - Ask For Approval➛Approval State","reference_display":"Approval State","type":"choice","base_type":"choice","choices":[{"label":"-- None --","value":"","order":0.0},{"label":"Not Yet Requested","value":"not requested","order":1.0},{"label":"Requested","value":"requested","order":2.0},{"label":"Approved","value":"approved","order":3.0},{"label":"Rejected","value":"rejected","order":4.0},{"label":"Cancelled","value":"cancelled","order":5.0},{"label":"No Longer Required","value":"not_required","order":6.0},{"label":"Skipped","value":"skipped","order":7.0}],"usedInstances":{"9bb90c8d-243d-44eb-828a-ec019d73b674":["condition"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"{{static.d35dcb6cc3203210da7b9702b40131d8}}","label":"Loaner Vehicle Managers","reference":"sys_user_group","reference_display":"Group","type":"reference","base_type":"reference","usedInstances":{"3b9c6cd3-b7d8-4fd3-94c1-436b41f89717":["approval_conditions"]}},{"name":"e863dacd-011d-460e-a23b-d5743b124b57.record","label":"2 - Create or Update Record➛Vehicle Tracker Record","reference":"x_1079887_loaner_0_vehicle_tracker","reference_display":"Vehicle Tracker","type":"reference","base_type":"reference","usedInstances":{"1b2f1572-9232-43cf-906c-f9e2eb11f871":["record"],"8fd45c43-eef4-4d8f-8569-fb3ec73ffe98":["record"],"c698cd67-54ea-41e1-b4ec-a06e305c8631":["record"],"22b0b812-5b47-42e9-918a-ab67eea7b6ab":["record"],"ee571db4-05f3-4c85-af73-c1b3a57c17fb":["record"]},"attributes":{"uiType":"document_id","uiTypeLabel":"true","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"1494ea87-20ae-49f4-ab23-7177bb23ccb5.delivery_information","label":"1 - Get Catalog Variables➛delivery_information","reference":"","reference_display":"delivery_information","type":"multi_small","base_type":"multi_small","usedInstances":{"e863dacd-011d-460e-a23b-d5743b124b57":["delivery_information"]},"attributes":{"catalogType":"2","catalogTypeLabel":"Multi Line Text"}},{"name":"1494ea87-20ae-49f4-ab23-7177bb23ccb5.date_to_return_the_vehicle","label":"1 - Get Catalog Variables➛date_to_return_the_vehicle","reference":"","reference_display":"date_to_return_the_vehicle","type":"glide_date","base_type":"glide_date","usedInstances":{"e863dacd-011d-460e-a23b-d5743b124b57":["expected_return_date"]},"attributes":{"catalogType":"9","catalogTypeLabel":"Date"}},{"name":"1494ea87-20ae-49f4-ab23-7177bb23ccb5.date_needed","label":"1 - Get Catalog Variables➛date_needed","reference":"","reference_display":"date_needed","type":"glide_date","base_type":"glide_date","usedInstances":{"e863dacd-011d-460e-a23b-d5743b124b57":["date_requested"]},"attributes":{"catalogType":"9","catalogTypeLabel":"Date"}},{"name":"1494ea87-20ae-49f4-ab23-7177bb23ccb5.select_the_vehicle_that_you_need","label":"1 - Get Catalog Variables➛select_the_vehicle_that_you_need","reference":"x_1079887_loaner_0_loaner_vehicle_catalog","reference_display":"Loaner Vehicle Catalog","type":"reference","base_type":"reference","usedInstances":{"e863dacd-011d-460e-a23b-d5743b124b57":["vehicle"]},"attributes":{"catalogType":"8","catalogTypeLabel":"Reference"}},{"name":"1494ea87-20ae-49f4-ab23-7177bb23ccb5.requested_by","label":"1 - Get Catalog Variables➛requested_by","reference":"sys_user","reference_display":"User","type":"reference","base_type":"reference","usedInstances":{"e863dacd-011d-460e-a23b-d5743b124b57":["vehicle_requestor"]},"attributes":{"catalogType":"8","catalogTypeLabel":"Reference"}},{"name":"1494ea87-20ae-49f4-ab23-7177bb23ccb5.office_location","label":"1 - Get Catalog Variables➛office_location","reference":"cmn_location","reference_display":"Location","type":"reference","base_type":"reference","column_name":"","usedInstances":{"e863dacd-011d-460e-a23b-d5743b124b57":["location"]},"attributes":{"catalogType":"8","catalogTypeLabel":"Reference"}}]&lt;/label_cache&gt;&lt;latest_snapshot/&gt;&lt;master_snapshot/&gt;&lt;master_snapshot_digest/&gt;&lt;name&gt;Copy of Request Loaner Vehicle&lt;/name&gt;&lt;natlang/&gt;&lt;outputs/&gt;&lt;pre_compiled&gt;false&lt;/pre_compiled&gt;&lt;remote_trigger_id/&gt;&lt;run_as&gt;user&lt;/run_as&gt;&lt;run_with_roles/&gt;&lt;sc_callable&gt;false&lt;/sc_callable&gt;&lt;show_draft_actions&gt;false&lt;/show_draft_actions&gt;&lt;show_triggered_flows&gt;false&lt;/show_triggered_flows&gt;&lt;status&gt;draft&lt;/status&gt;&lt;substatus/&gt;&lt;sys_class_name&gt;sys_hub_flow&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-10-14 23:11:51&lt;/sys_created_on&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path&gt;/&lt;/sys_domain_path&gt;&lt;sys_id&gt;a2b70edec3e47210da7b9702b40131e3&lt;/sys_id&gt;&lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;&lt;sys_name&gt;Copy of Request Loaner Vehicle&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Loaner Vehicle Request and Inventory" source="x_1079887_loaner_0"&gt;5f41d9a3c3803210da7b9702b4013135&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Loaner Vehicle Request and Inventory"&gt;5f41d9a3c3803210da7b9702b4013135&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_hub_flow_a2b70edec3e47210da7b9702b40131e3&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-10-14 23:11:52&lt;/sys_updated_on&gt;&lt;type&gt;flow&lt;/type&gt;&lt;updation_source/&gt;&lt;version&gt;2&lt;/version&gt;&lt;version_record/&gt;&lt;/sys_hub_flow&gt;&lt;sys_translated_text action="delete_multiple" query="documentkey=a2b70edec3e47210da7b9702b40131e3"/&gt;&lt;sys_variable_value action="delete_multiple" query="document_key=a2b70edec3e47210da7b9702b40131e3"/&gt;&lt;sys_hub_flow_stage action="delete_multiple" query="flow=a2b70edec3e47210da7b9702b40131e3"/&gt;&lt;sys_flow_cat_variable_model action="delete_multiple" query="id=a2b70edec3e47210da7b9702b40131e3^sys_idNOT IN6eb70edec3e47210da7b9702b40131e6"/&gt;&lt;sys_flow_cat_variable_model action="INSERT_OR_UPDATE"&gt;&lt;id&gt;a2b70edec3e47210da7b9702b40131e3&lt;/id&gt;&lt;name&gt;Copy of Request Loaner Vehicle&lt;/name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-10-14 23:11:51&lt;/sys_created_on&gt;&lt;sys_id&gt;6eb70edec3e47210da7b9702b40131e6&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_scope/&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-10-14 23:11:51&lt;/sys_updated_on&gt;&lt;/sys_flow_cat_variable_model&gt;&lt;sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=6eb70edec3e47210da7b9702b40131e6"/&gt;&lt;sys_hub_flow_input action="delete_multiple" query="model=a2b70edec3e47210da7b9702b40131e3^sys_idNOT IN22b70edec3e47210da7b9702b40131fb,aab74edec3e47210da7b9702b4013104"/&gt;&lt;sys_hub_flow_input action="INSERT_OR_UPDATE"&gt;&lt;active&gt;true&lt;/active&gt;&lt;array&gt;false&lt;/array&gt;&lt;array_denormalized&gt;false&lt;/array_denormalized&gt;&lt;attributes&gt;default_search_field=number,element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=reference&lt;/attributes&gt;&lt;audit&gt;false&lt;/audit&gt;&lt;calculation&gt;&lt;![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]&gt;&lt;/calculation&gt;&lt;choice/&gt;&lt;choice_field/&gt;&lt;choice_table/&gt;&lt;column_label/&gt;&lt;comments/&gt;&lt;create_roles/&gt;&lt;default_value/&gt;&lt;defaultsort/&gt;&lt;delete_roles/&gt;&lt;dependent/&gt;&lt;dependent_on_field/&gt;&lt;display&gt;false&lt;/display&gt;&lt;dynamic_creation&gt;false&lt;/dynamic_creation&gt;&lt;dynamic_creation_script/&gt;&lt;dynamic_default_value/&gt;&lt;dynamic_ref_qual/&gt;&lt;element&gt;request_item&lt;/element&gt;&lt;element_reference&gt;false&lt;/element_reference&gt;&lt;foreign_database/&gt;&lt;formula/&gt;&lt;function_definition/&gt;&lt;function_field&gt;false&lt;/function_field&gt;&lt;help/&gt;&lt;hint/&gt;&lt;internal_type display_value="Reference"&gt;reference&lt;/internal_type&gt;&lt;label&gt;Request Item&lt;/label&gt;&lt;mandatory&gt;true&lt;/mandatory&gt;&lt;max_length&gt;32&lt;/max_length&gt;&lt;model display_value="Copy of Request Loaner Vehicle"&gt;a2b70edec3e47210da7b9702b40131e3&lt;/model&gt;&lt;model_id&gt;a2b70edec3e47210da7b9702b40131e3&lt;/model_id&gt;&lt;model_table&gt;sys_hub_flow&lt;/model_table&gt;&lt;name&gt;var__m_sys_hub_flow_input_a2b70edec3e47210da7b9702b40131e3&lt;/name&gt;&lt;next_element/&gt;&lt;order&gt;100&lt;/order&gt;&lt;primary&gt;false&lt;/primary&gt;&lt;read_only&gt;false&lt;/read_only&gt;&lt;read_roles/&gt;&lt;reference display_value="" name="sc_req_item"&gt;sc_req_item&lt;/reference&gt;&lt;reference_cascade_rule/&gt;&lt;reference_floats&gt;false&lt;/reference_floats&gt;&lt;reference_key/&gt;&lt;reference_qual/&gt;&lt;reference_qual_condition/&gt;&lt;reference_type/&gt;&lt;sizeclass/&gt;&lt;spell_check&gt;false&lt;/spell_check&gt;&lt;staged&gt;false&lt;/staged&gt;&lt;sys_class_name&gt;sys_hub_flow_input&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-10-14 23:11:51&lt;/sys_created_on&gt;&lt;sys_id&gt;22b70edec3e47210da7b9702b40131fb&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name/&gt;&lt;sys_package/&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Loaner Vehicle Request and Inventory"&gt;5f41d9a3c3803210da7b9702b4013135&lt;/sys_scope&gt;&lt;sys_update_name/&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-10-14 23:11:51&lt;/sys_updated_on&gt;&lt;table_reference&gt;false&lt;/table_reference&gt;&lt;text_index&gt;false&lt;/text_index&gt;&lt;unique&gt;false&lt;/unique&gt;&lt;use_dependent_field&gt;false&lt;/use_dependent_field&gt;&lt;use_dynamic_default&gt;false&lt;/use_dynamic_default&gt;&lt;use_reference_qualifier&gt;simple&lt;/use_reference_qualifier&gt;&lt;virtual&gt;false&lt;/virtual&gt;&lt;virtual_type&gt;script&lt;/virtual_type&gt;&lt;widget/&gt;&lt;write_roles/&gt;&lt;xml_view&gt;false&lt;/xml_view&gt;&lt;/sys_hub_flow_input&gt;&lt;sys_hub_action_input_action_instance action="delete_multiple" query="action_input=22b70edec3e47210da7b9702b40131fb"/&gt;&lt;sys_hub_flow_input action="INSERT_OR_UPDATE"&gt;&lt;active&gt;true&lt;/active&gt;&lt;array&gt;false&lt;/array&gt;&lt;array_denormalized&gt;false&lt;/array_denormalized&gt;&lt;attributes&gt;element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name&lt;/attributes&gt;&lt;audit&gt;false&lt;/audit&gt;&lt;calculation&gt;&lt;![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]&gt;&lt;/calculation&gt;&lt;choice/&gt;&lt;choice_field/&gt;&lt;choice_table/&gt;&lt;column_label/&gt;&lt;comments/&gt;&lt;create_roles/&gt;&lt;default_value&gt;sc_req_item&lt;/default_value&gt;&lt;defaultsort/&gt;&lt;delete_roles/&gt;&lt;dependent/&gt;&lt;dependent_on_field/&gt;&lt;display&gt;false&lt;/display&gt;&lt;dynamic_creation&gt;false&lt;/dynamic_creation&gt;&lt;dynamic_creation_script/&gt;&lt;dynamic_default_value/&gt;&lt;dynamic_ref_qual/&gt;&lt;element&gt;table_name&lt;/element&gt;&lt;element_reference&gt;false&lt;/element_reference&gt;&lt;foreign_database/&gt;&lt;formula/&gt;&lt;function_definition/&gt;&lt;function_field&gt;false&lt;/function_field&gt;&lt;help/&gt;&lt;hint/&gt;&lt;internal_type display_value=""&gt;table_name&lt;/internal_type&gt;&lt;label&gt;Table Name&lt;/label&gt;&lt;mandatory&gt;false&lt;/mandatory&gt;&lt;max_length&gt;40&lt;/max_length&gt;&lt;model display_value="Copy of Request Loaner Vehicle"&gt;a2b70edec3e47210da7b9702b40131e3&lt;/model&gt;&lt;model_id&gt;a2b70edec3e47210da7b9702b40131e3&lt;/model_id&gt;&lt;model_table&gt;sys_hub_flow&lt;/model_table&gt;&lt;name&gt;var__m_sys_hub_flow_input_a2b70edec3e47210da7b9702b40131e3&lt;/name&gt;&lt;next_element/&gt;&lt;order&gt;100&lt;/order&gt;&lt;primary&gt;false&lt;/primary&gt;&lt;read_only&gt;true&lt;/read_only&gt;&lt;read_roles/&gt;&lt;reference/&gt;&lt;reference_cascade_rule/&gt;&lt;reference_floats&gt;false&lt;/reference_floats&gt;&lt;reference_key/&gt;&lt;reference_qual/&gt;&lt;reference_qual_condition/&gt;&lt;reference_type/&gt;&lt;sizeclass/&gt;&lt;spell_check&gt;false&lt;/spell_check&gt;&lt;staged&gt;false&lt;/staged&gt;&lt;sys_class_name&gt;sys_hub_flow_input&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-10-14 23:11:52&lt;/sys_created_on&gt;&lt;sys_id&gt;aab74edec3e47210da7b9702b4013104&lt;/sys_id&gt;&lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;&lt;sys_name/&gt;&lt;sys_package/&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Loaner Vehicle Request and Inventory"&gt;5f41d9a3c3803210da7b9702b4013135&lt;/sys_scope&gt;&lt;sys_update_name/&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-10-14 23:11:52&lt;/sys_updated_on&gt;&lt;table_reference&gt;false&lt;/table_reference&gt;&lt;text_index&gt;false&lt;/text_index&gt;&lt;unique&gt;false&lt;/unique&gt;&lt;use_dependent_field&gt;false&lt;/use_dependent_field&gt;&lt;use_dynamic_default&gt;false&lt;/use_dynamic_default&gt;&lt;use_reference_qualifier&gt;simple&lt;/use_reference_qualifier&gt;&lt;virtual&gt;false&lt;/virtual&gt;&lt;virtual_type&gt;script&lt;/virtual_type&gt;&lt;widget/&gt;&lt;write_roles/&gt;&lt;xml_view&gt;false&lt;/xml_view&gt;&lt;/sys_hub_flow_input&gt;&lt;sys_hub_action_input_action_instance action="delete_multiple" query="action_input=aab74edec3e47210da7b9702b4013104"/&gt;&lt;sys_hub_flow_output action="delete_multiple" query="model=a2b70edec3e47210da7b9702b40131e3"/&gt;&lt;sys_hub_alias_mapping action="delete_multiple" query="source_id=a2b70edec3e47210da7b9702b40131e3"/&gt;&lt;sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=a2b70edec3e47210da7b9702b40131e3^sys_idNOT IN7ab74edec3e47210da7b9702b4013138"/&gt;&lt;sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE"&gt;&lt;comment/&gt;&lt;display_text/&gt;&lt;flow display_value="Copy of Request Loaner Vehicle"&gt;a2b70edec3e47210da7b9702b40131e3&lt;/flow&gt;&lt;generation_source/&gt;&lt;name&gt;Service Catalog&lt;/name&gt;&lt;published_version/&gt;&lt;remote_sys_id/&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-10-14 23:11:52&lt;/sys_created_on&gt;&lt;sys_id&gt;7ab74edec3e47210da7b9702b4013138&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_scope/&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-10-14 23:11:52&lt;/sys_updated_on&gt;&lt;trigger_definition display_value="Service Catalog"&gt;c43a1011c36813002841b63b12d3ae15&lt;/trigger_definition&gt;&lt;trigger_inputs&gt;H4sIAAAAAAAA/61TTW/bMAz9K4FOG5CDk6zNktswoECAbgWarpdiMGSJcoTJkifJbr2g/32kPxK3M4YB3U2iyMfHx6eHIzM8A8O27LaysyvjHmc7y+ZM2wjecnPXlICP4uC0AIx3h2sdIts+HJm656aihIyLH7l3lZWYpK5HmIowtZ2dM2bvJChemfiecncFzwmBznswICJItlXcBMDItzC+fdEhaJv3gef5iIByHv5O4GXGG9p+n7OCW8mj8805ybviDorS8AinoPMSPNsukmTOaiK6b8JOdl0tL6i/r2xKDFNNstf9NHiUOiBYc3+OiIM20oNF5ZFCyT0iRMI/vnrS1OIy2SRivdys18tktUoSdZEpoYRYf1wkl4uLDQJOr36SWHzlg/Fk8BTBypFgf6rjgcsba86BAxqsm6rgT0H/QvAPCeUpwDFEP/HpmvZqDEIQi9A60Py71eopr/aDJGSmKawXrqmnzDZIQb7ou33+/wQXbya4JIKddDdl1A7Nwla0Wp4ZqglN6BbuQWBJGr3OcyzEImeqwn6d8kXPfuTSKuC2oCRH0IqH77E/uMfbYZ1X2raU+kfjBDenG4/YOasi6XdkXNYcK8jR0WOP59YV6c+KKtp/MvRK24koIQivy/hJRF3D6dP+BvLQA67rBAAA&lt;/trigger_inputs&gt;&lt;trigger_outputs/&gt;&lt;trigger_type&gt;service_catalog&lt;/trigger_type&gt;&lt;updation_source/&gt;&lt;/sys_hub_trigger_instance_v2&gt;&lt;sys_hub_action_instance_v2 action="delete_multiple" query="flow=a2b70edec3e47210da7b9702b40131e3^sys_idNOT IN32b74edec3e47210da7b9702b4013134,36b74edec3e47210da7b9702b4013135,7eb74edec3e47210da7b9702b4013132,a2b74edec3e47210da7b9702b4013131,f2b74edec3e47210da7b9702b4013136,f2b74edec3e47210da7b9702b4013137,fab74edec3e47210da7b9702b4013136,fab74edec3e47210da7b9702b4013137"/&gt;&lt;sys_hub_action_instance_v2 action="INSERT_OR_UPDATE"&gt;&lt;action_type display_value="Ask For Approval"&gt;f8f2e9920b10030085c083eb37673abd&lt;/action_type&gt;&lt;action_type_parent display_value="Ask For Approval"&gt;bae0a1120b10030085c083eb37673a92&lt;/action_type_parent&gt;&lt;attributes/&gt;&lt;comment&gt;Send an Approval to the Loaner Vehicle Managers group&lt;/comment&gt;&lt;compiled_snapshot&gt;f8f2e9920b10030085c083eb37673abd&lt;/compiled_snapshot&gt;&lt;display_text/&gt;&lt;flow display_value="Copy of Request Loaner Vehicle"&gt;a2b70edec3e47210da7b9702b40131e3&lt;/flow&gt;&lt;generation_source/&gt;&lt;order&gt;3&lt;/order&gt;&lt;parent_ui_id/&gt;&lt;sys_class_name&gt;sys_hub_action_instance_v2&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-10-14 23:11:52&lt;/sys_created_on&gt;&lt;sys_id&gt;32b74edec3e47210da7b9702b4013134&lt;/sys_id&gt;&lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;&lt;sys_scope display_value="Loaner Vehicle Request and Inventory"&gt;5f41d9a3c3803210da7b9702b4013135&lt;/sys_scope&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-10-14 23:11:52&lt;/sys_updated_on&gt;&lt;ui_id&gt;3b9c6cd3-b7d8-4fd3-94c1-436b41f89717&lt;/ui_id&gt;&lt;updation_source/&gt;&lt;values&gt;H4sIAAAAAAAA/+1YXW/iOBT9KyjPlHUICYG3qqirrnZnJNqdl1JFjn0DHpmEiZ3OsIj/vjexQzLQMrBiHrqdl0q+vtc593COP/q4cQR3xs4wTPowGvVJ7BLiERL6jIQexN4wGHqUEafrpHQJmJkDy3KO42cqizKw2dxD/iwYdG6opjKbR24vhy8FKB0JDcvtFpO5UCtJ159sDUbYQkieQ+qMH5+6zormuLyG3Blv9qZOxSdpDBJTpzXAfcB6vSrHPGPFElIEVwf/tJUTO9O5m+AMFpVwSNeBbxpSDogjoVJB11nSlFOd5WtnrPMCAzlQ/jGV613GQqTa9Lmk35T4Bz/s9cu8BLAxZjnYDSPLjwknEyTyHldmush3dGVIsTKUcEhoIfVNO2YSPq60yFJTomks6+pMFsv0gyHE2S3Q+jkKhSBgVfZZIjdtJfeL7Ou0Bnkr0ooR26LMGJW7EdU6F3GhSzgbByRUFC/paiXSebTKs2dRFSOUZW8ucdBLZPYVv6nEPO1RVuLuIau0d4vxSRX+RHNRNvEXLoPF266j1upGUqWaVpDD6EtRIjGN2RaiigVDQVnHcrHS1/iVZ7CYt12r/Zgd1RZrpGSWa6SvWIRKr1R+qPGp8QDwzp2ZP0/xJ6CqFf9gYe2htHqvhlE1973cq7LOBzNh1e4eV7uNNHI3OnlB7SF5Q2q3bb15uf9I6TAIPB//DBOPuH2XhBCEIRsRysIg8AdeoyFEgD1QifqmCtduNH+BzfwEGLW0ry2OzrTG8SpAK3eFP0w635P6fR20Mu+fKfPXd3U3eE9CL8TDHssmcsDzz3FE+bm/U4H76l2po6AfByMS8iuekPhqEHr+FWVAriBwffB5wHzX+wkuIu6xnZmHL4g0ESDbd6Z64tBMrZnzTHUCqgNT3VpYr8G1lqqGL50gVf3eCXI5a4WEvCVvvacrEzsqNmgdJJ+zIk+POCBaCFUp41UntDLOc8QJIGtH/GFQ7htiH/x/8YP3yw//fz8M/KNSa13Od6pmWcpFiVi1XGF2ZlBT+AxMq2spf3/cbJSmWrAe93zO4oAxr088vDZxOoxHQ9KPB8T1XB5ut0+HLrrAiue57gQqdi/1QoL6ETXWc819zxa1fdfcEu2k9d7gUm/3N2a99/KeYUe1lowabfECCaK6/XjfzBwDe+aMZ06apTBzujOnzIpKcVVhzEBwu4kqttlstyZS5NQu4LaGTTWna1VlKrYAjtqsot9FosoMNn6J/5SdwEntv0kBnYkh5ZCm+jlV4zS8iIMz794mVCv99iDaZ59/sbNv8Mt+l3g8RbvnBR5suPtd0JNP/wJNIz+pSxYAAA==&lt;/values&gt;&lt;/sys_hub_action_instance_v2&gt;&lt;sys_hub_alias_mapping action="delete_multiple" query="source_id=32b74edec3e47210da7b9702b4013134"/&gt;&lt;sys_hub_action_instance_v2 action="INSERT_OR_UPDATE"&gt;&lt;action_type display_value="Create Catalog Task"&gt;af51fd0e73141300612c273ffff6a785&lt;/action_type&gt;&lt;action_type_parent display_value="Create Catalog Task"&gt;f597c41073081300612c273ffff6a767&lt;/action_type_parent&gt;&lt;attributes/&gt;&lt;comment/&gt;&lt;compiled_snapshot&gt;af51fd0e73141300612c273ffff6a785&lt;/compiled_snapshot&gt;&lt;display_text/&gt;&lt;flow display_value="Copy of Request Loaner Vehicle"&gt;a2b70edec3e47210da7b9702b40131e3&lt;/flow&gt;&lt;generation_source/&gt;&lt;order&gt;5&lt;/order&gt;&lt;parent_ui_id&gt;9bb90c8d-243d-44eb-828a-ec019d73b674&lt;/parent_ui_id&gt;&lt;sys_class_name&gt;sys_hub_action_instance_v2&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-10-14 23:11:52&lt;/sys_created_on&gt;&lt;sys_id&gt;36b74edec3e47210da7b9702b4013135&lt;/sys_id&gt;&lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;&lt;sys_scope display_value="Loaner Vehicle Request and Inventory"&gt;5f41d9a3c3803210da7b9702b4013135&lt;/sys_scope&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-10-14 23:11:52&lt;/sys_updated_on&gt;&lt;ui_id&gt;ec814562-15ec-4856-8925-facce9f8a76e&lt;/ui_id&gt;&lt;updation_source/&gt;&lt;values&gt;H4sIAAAAAAAA/+1YW4/aOBT+KyhPuxLLJoSB6by1M0Kq1G2loWIfShU5yQlYdS61HSiL5r/vcWxDuEwGWqhYbfOW42P7O5fv2MefVg6NnTuHJDdeErsw8L2e57tu3+tG3YGf4Ncng9tbp+1kJAWlOQskCRkE1X/bmRNWKrmIUC6+oCSmomBkOd4biGaUxRwy5+7T57ZTEI4rSODO3Wpn6FhIjITAUPWjAtR6rwE9g1MuCyXek707tEbOY4XLbTvwTUIWAwJKCBPQdlKSxUTmfLmWcCDxh4yhQPIS/2c0k7igo3S/CfoPbnvrKrUE0MII9Nj6NzD+0uLkgUgywoUiWXKjGs1yGoHQvokhISWT93WZVvhQSJpnekplppmdszLN3muvOOsF9sNjBh6eC18pECsUyh3KQGN9Mprli0drzJBmlefMIMsjwtZ/REpOw1Iq2Jh3IhARp4WFWinhNsAgxQ2ClBQFzaZBwfM5rRZFU9LOlOFPJ2H5AsEIOs06JFJ2dzAqpDNE+UMlHhNO1cp/4TI4GXdnak5lDoqFygUMl/PUdsRS3DMixMZHGJzga6mga48ZowPtXjWlQv4ad56Dse+pbbg08JsSl7hbOcrhawlCQhxQCWmNT6vVCPgcw9q6R8NYPg28jlGuVJ+e9ql2MseOgGo59miBtt5qoA02GK5tMn6bao81uWGa18w0TawN0YzGAab53W2mYbwRngV2iHR7hv10Cp6DW8kICI9mQwpMBTYr01Bn/RbnLsWtHKMSxDwvCmP0hajlDxrztb+VlmKWc6kMqRZUcdmw611OMuCtMcxohGX/D/21HoDhrnzZ+njwKDty1mkcPMImy8GRsgi3q1vUbK9hosAkyKY7NBxZoeFg98TT7nkSel3Xvd4T7/xH2WVodYGTqTnVoq10SlQpETXOIA4EWRk65XlZTErX9ePVxLJk4txNdiliqTFx2hO9UKXVuwE3Tvpu5Pddv+u5MRmErwZuN+y5nu95ryp1ND6g8ZH6B07Dq8d74ln9cvBsnRja0B2Ipr0HQ4o+kBDo6O7chc1ga2wGTYXwz1Yh+jd7FWJz0TxUKMwlyJbYKyga+k7yn68ZNCtKKTrb7dILdSRpTMWwu5V5C0JlrYp4+0StLgun0uEIDJYOf2sEe5AMFcI8Z0CyXQ4gqD+Hpicx+d87W/73rvd4NNE43A2awf/p+flCztVeSdblNTLN2053d4be7QgwbLee2yq63cI9B/b0Nu7mbAQ50MchuqY+bse2KzghfryL069RP6eHw/ZhEYhq/wu+jYSNSVt7v7O5ODc4xXnZcwQQyx6bWOMakgaQtuVipZiFZfQF5A5vRmqk9cYOGer0f3Vf3/+QmGD5Qt9t4hBkAJUnL/6sSLOIlTEEKdpIOU5fYwC5fmTUNtdWBx4suF5irSLykmN4rCtVqQvyysdozcKxxMKhRbLZ5bffz0jTz/8C4VgyXBAYAAA=&lt;/values&gt;&lt;/sys_hub_action_instance_v2&gt;&lt;sys_hub_alias_mapping action="delete_multiple" query="source_id=36b74edec3e47210da7b9702b4013135"/&gt;&lt;sys_hub_action_instance_v2 action="INSERT_OR_UPDATE"&gt;&lt;action_type display_value="Create or Update Record"&gt;ab575ae253b3230034c6ddeeff7b12f1&lt;/action_type&gt;&lt;action_type_parent display_value="Create or Update Record"&gt;e057d2e253b3230034c6ddeeff7b1261&lt;/action_type_parent&gt;&lt;attributes/&gt;&lt;comment&gt;Open - Pending Release&lt;/comment&gt;&lt;compiled_snapshot&gt;ab575ae253b3230034c6ddeeff7b12f1&lt;/compiled_snapshot&gt;&lt;display_text/&gt;&lt;flow display_value="Copy of Request Loaner Vehicle"&gt;a2b70edec3e47210da7b9702b40131e3&lt;/flow&gt;&lt;generation_source/&gt;&lt;order&gt;2&lt;/order&gt;&lt;parent_ui_id/&gt;&lt;sys_class_name&gt;sys_hub_action_instance_v2&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-10-14 23:11:52&lt;/sys_created_on&gt;&lt;sys_id&gt;7eb74edec3e47210da7b9702b4013132&lt;/sys_id&gt;&lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;&lt;sys_scope display_value="Loaner Vehicle Request and Inventory"&gt;5f41d9a3c3803210da7b9702b4013135&lt;/sys_scope&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-10-14 23:11:52&lt;/sys_updated_on&gt;&lt;ui_id&gt;e863dacd-011d-460e-a23b-d5743b124b57&lt;/ui_id&gt;&lt;updation_source/&gt;&lt;values&gt;H4sIAAAAAAAA/+1WyW7bMBD9FUNn25C3yPGtSJBTmwBN4EvaECNxZBOlSIWkHKuG/71Da7HruouBoEWB3MRZ3rxZyNHjJhA8mAXDaBJNAIeTUTwajsJwNE4uOEdM0ygeDNNx0A0UZEiWDmKJbHfoBiuQhReu2SCMLqfTiEkNCg0L2QqXIiFLZyD5goaMubC5hHJe+8wrg85Da5AsheQGVTB7/NwNcjAUxJFmtjlS/SllCTFKMn3wnDu3FedTebgyPyl7fwpAG+5Jhd0A1w4VR2KTgrTYDTJQHJw2ZTBzpiCBQeB3SpatxVIoR4CBt11b8ZXCTkNvlyKll2Cla4+sLlolTq/BwT0hJ64wtWmy1CJBWxWGYwqFdFeHssrgLndCq8pll2btrWWRqduqJEEL0PSIJIUlEpj7PD3zOo30fqlfPjYsb4TalaRWSp2AbE/gnBFx4TyfTVCIhxO1rqRNtX3pSIgSM4rJMshzoRYsN3oldnGIdtZfSDr0U6lfiJ8VC9WHxOfYpw5A/4bk1zvxHIzwsT4QDDlvu4Et7ZUEa/dpU73Zc+FJV0Wo02VVxbxLYkTu3lGAFdaZbbvN3Yl/OYiwn7lUoOT24N4YfC7QOqaKLEbzqSBnvtnco1lRyzpXlIjUCzboN3bCYbbdPjV3qxbr1nMwvhwjTKPeMATsjS/TcQ/i4agXDaIopo8kiScNGHIWl3uwsyAs9SZxzC1xf8+X4FipC6YQOcFSF1qCyM9C37l6mB0QrnOKRWwN0tQr5rXnwznd+B+QJnQ/q35qzkLUaUr9YY2vzxYlTYYpmVCpNtn5kKcACBc4F/4TJKOZ99fBVrDtDFgHrqiFfmz9TTHUHrD4VL+939loMvrxMX4bxLdB/DeDeObS//1b2yz9m+axPX58m2WPGd0A6kj1GB8t/FrZmdfKeukPXmvpX0zC8H/a+1Vmr7D2j6v+F1c/BcstGscq6ybc+X8EB/8uP/k3+PwNBKFi/VkLAAA=&lt;/values&gt;&lt;/sys_hub_action_instance_v2&gt;&lt;sys_hub_alias_mapping action="delete_multiple" query="source_id=7eb74edec3e47210da7b9702b4013132"/&gt;&lt;sys_hub_action_instance_v2 action="INSERT_OR_UPDATE"&gt;&lt;action_type display_value="Get Catalog Variables"&gt;330ba3abc31013002841b63b12d3aee8&lt;/action_type&gt;&lt;action_type_parent display_value="Get Catalog Variables"&gt;22f0b88cc3c632002841b63b12d3aeff&lt;/action_type_parent&gt;&lt;attributes/&gt;&lt;comment/&gt;&lt;compiled_snapshot&gt;330ba3abc31013002841b63b12d3aee8&lt;/compiled_snapshot&gt;&lt;display_text/&gt;&lt;flow display_value="Copy of Request Loaner Vehicle"&gt;a2b70edec3e47210da7b9702b40131e3&lt;/flow&gt;&lt;generation_source/&gt;&lt;order&gt;1&lt;/order&gt;&lt;parent_ui_id/&gt;&lt;sys_class_name&gt;sys_hub_action_instance_v2&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-10-14 23:11:52&lt;/sys_created_on&gt;&lt;sys_id&gt;a2b74edec3e47210da7b9702b4013131&lt;/sys_id&gt;&lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;&lt;sys_scope display_value="Loaner Vehicle Request and Inventory"&gt;5f41d9a3c3803210da7b9702b4013135&lt;/sys_scope&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-10-14 23:11:52&lt;/sys_updated_on&gt;&lt;ui_id&gt;1494ea87-20ae-49f4-ab23-7177bb23ccb5&lt;/ui_id&gt;&lt;updation_source/&gt;&lt;values&gt;H4sIAAAAAAAA/+1W247bOAz9FcPPRuBbMp687U4xQIF2CzSLeSkKQZbpiVD5UklOmg3y70vZsuOJk8wM0BbdRR9NkeI5JI/oT3uXZ+7STXM/pRFNWRT4QeT7YRIH6SJKgzCLKAB1PbekBaCnhK8NKA0Z4RoKtG+oaMzBfr8CueEMnDuqqageSTCzzq3r4YDOGVe1oLsHG4MWtuYik1C6y0+fPbemEtNokO5yf3L0UpyCpiDQddWkBdcI1PnYobjCQe/qzp4D5mNgTe/sVR9H9kpmBp3vufBNQ5kBwsqpUOC5BS0zqiu5c5daNmiQQLMPpdgNHmte6o52Qb8p/g8mjUJvlHfpKkYQXg9sOCG2ci0ai9552znlb7DgK0zJdCOHslbYCtWVLoOcNkLfjW2dw4da86rsQjRNRR9diaYo/+qq5Q4XjNrWKIQEtSmAoWT55at1tR2qdc/Ltlb2UFSMipErUMnW9xyEaWzZFCn6ei7VWvK00Qbn3gUBBSYgBa1rXj6SWlYb3l6KGIvZo8CPWS6qLYJR/LGcUWYIzbAPdHaP9jet+YFKbti9x2vaLBV2hWSyqmtL2jTMPXiu2qk7QZU6cscWkK+NQd5VwnImXdlMCJO81n9g4g0M9DqjoXAybGg5E3A4HLxeium1Ec+D4xjjdTgSGgizgjtRZO7HEQOfmpuiMPAzepPe3vhhGuPFwW081aMdLeddRUuQzgOsORPwepU+T6FX6d+WQ/9otDOtHFSS0zfNWYFWz7N+vYaDH6ZhTXCOngBUBC8mG0uJqI7SOXk/X4j/hd5Nrp+ldq7wTS0qnJmWMxn3qhU+6hWJYFcMxKNxjfmIbErNCyCtqggvSVWrDYftd380hhfg5rp8bo5a6Cesnys1Uj/cJhFbxBfUH2ZLM5ZIxlSQlLD1qJ/cxmEcsmh+JiCgk4BknkUJXMoQ+5OALIiD+cKH8xmyeBIQZck8ppdesPkU0iKI4mSRXHrypqTTYBEn9FIAY5MAf8HmPjUczgXQCaTpI/u7Mb9KY1631V4gy36r9W/4w0iXVyRrV5cSjVqnDfsC+mR5rcyJ82d/ZPdXeH1/WctLFlgQ+r7/dIdd2E7/1fXzdNHgQsjxHwJrd+wDzgS0lXTbEEz6o9bRi9YKDl3JRIOeBZaCS8wyQDW/AYObKc0IBEiylV2mwaWWGCM35rdDANMtyX7vVY1kdi+i9VQj32+5ff4XJ3QOEWsOAAA=&lt;/values&gt;&lt;/sys_hub_action_instance_v2&gt;&lt;sys_hub_alias_mapping action="delete_multiple" query="source_id=a2b74edec3e47210da7b9702b4013131"/&gt;&lt;sys_hub_action_instance_v2 action="INSERT_OR_UPDATE"&gt;&lt;action_type display_value="Update Record"&gt;f9d01dd2c31332002841b63b12d3aea1&lt;/action_type&gt;&lt;action_type_parent display_value="Update Record"&gt;baf174c8c3c232002841b63b12d3aee4&lt;/action_type_parent&gt;&lt;attributes/&gt;&lt;comment&gt;Once the Task is closed, Set the Request Item to Closed Complete.&lt;/comment&gt;&lt;compiled_snapshot&gt;f9d01dd2c31332002841b63b12d3aea1&lt;/compiled_snapshot&gt;&lt;display_text/&gt;&lt;flow display_value="Copy of Request Loaner Vehicle"&gt;a2b70edec3e47210da7b9702b40131e3&lt;/flow&gt;&lt;generation_source/&gt;&lt;order&gt;6&lt;/order&gt;&lt;parent_ui_id&gt;9bb90c8d-243d-44eb-828a-ec019d73b674&lt;/parent_ui_id&gt;&lt;sys_class_name&gt;sys_hub_action_instance_v2&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-10-14 23:11:52&lt;/sys_created_on&gt;&lt;sys_id&gt;f2b74edec3e47210da7b9702b4013136&lt;/sys_id&gt;&lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;&lt;sys_scope display_value="Loaner Vehicle Request and Inventory"&gt;5f41d9a3c3803210da7b9702b4013135&lt;/sys_scope&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-10-14 23:11:52&lt;/sys_updated_on&gt;&lt;ui_id&gt;c698cd67-54ea-41e1-b4ec-a06e305c8631&lt;/ui_id&gt;&lt;updation_source/&gt;&lt;values&gt;H4sIAAAAAAAA/+WUzWrjMBSFXyVobYwdp6HNbkgIFDotJEM2nWJk6ToRyLIryWkzIe8+17bsmKR0UugmjHe6P9K5x5/0vCeCkwkZAQ/Cu3DMojCKhkEwvB2FyThKwiGPKEBIPKJoBlipgeWa43pLZVkF9vsl6K1gMJhSS2W+jkNfw2sJxsbCQnY4YDEXppB0t3I9GGEbIbkGRSbPLx4pqMbtLWgy2Z+kLtUnaQISSxetwFPBdldUa56zMgOF4trgg+ucuczgfoYZbKrkhIFH4N2C4oBCUioNeCSjilOb6x2ZWF1iQAPlT0ruuoqNULYZNKPvRvzBk0dBVZcCTsacCd0ydgY14XSGTi5xZ2ZL3fmVo8em8YRDSktpp/1YU/BUWJGrpsXSRLbduSwz9dg4QroNev+jNCgCimrOSnkzVrrc5G+LVuRcqNoSN6LMGZXdilqrRVLaSs6egITa44wWhVDruND5VtTNKCXz1xIXfirzNzzTiLXyKat0++gq9ecYn9XhFdWiGuInboPNB4+YnZlKasxxFPQwfi0rJc1gboS4dqG2IK5JqJqZFoX9gUdtwQk/eO4GJDefEcbujkD19jzeAsNihL4G/hz3RXMdgA/um/zX4L9AWgv/r/qXfyzV8X8We+j3Dh6bhKP/5tvov70m+t0YV4//v6APhp8+qz2Sas5NH3hLLfwugyDi0TnxJ9mv8X6Bqpb3uQDJzQcyW9ghQ1kW4kb2CfAuOVi5ZPfkfxv14Tiovyti/795+V/+AviWizf9CAAA&lt;/values&gt;&lt;/sys_hub_action_instance_v2&gt;&lt;sys_hub_alias_mapping action="delete_multiple" query="source_id=f2b74edec3e47210da7b9702b4013136"/&gt;&lt;sys_hub_action_instance_v2 action="INSERT_OR_UPDATE"&gt;&lt;action_type display_value="Update Record"&gt;f9d01dd2c31332002841b63b12d3aea1&lt;/action_type&gt;&lt;action_type_parent display_value="Update Record"&gt;baf174c8c3c232002841b63b12d3aee4&lt;/action_type_parent&gt;&lt;attributes/&gt;&lt;comment&gt;Set the Request Item to Closed Incomplete.&lt;/comment&gt;&lt;compiled_snapshot&gt;f9d01dd2c31332002841b63b12d3aea1&lt;/compiled_snapshot&gt;&lt;display_text/&gt;&lt;flow display_value="Copy of Request Loaner Vehicle"&gt;a2b70edec3e47210da7b9702b40131e3&lt;/flow&gt;&lt;generation_source/&gt;&lt;order&gt;9&lt;/order&gt;&lt;parent_ui_id&gt;5e429928-16d7-4261-944c-7c6da3f6bf89&lt;/parent_ui_id&gt;&lt;sys_class_name&gt;sys_hub_action_instance_v2&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-10-14 23:11:52&lt;/sys_created_on&gt;&lt;sys_id&gt;f2b74edec3e47210da7b9702b4013137&lt;/sys_id&gt;&lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;&lt;sys_scope display_value="Loaner Vehicle Request and Inventory"&gt;5f41d9a3c3803210da7b9702b4013135&lt;/sys_scope&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-10-14 23:11:52&lt;/sys_updated_on&gt;&lt;ui_id&gt;e3cbed32-f055-42e5-96ff-58b9db8853c4&lt;/ui_id&gt;&lt;updation_source/&gt;&lt;values&gt;H4sIAAAAAAAA/+WUzWrjMBSFXyVobYwdp6HNbkgIFDotJEM2nWJk6zoRyLIryWkzIe8+15bsmKR0UugmjHe6P9K5x5/0vCeckQkZAQvCu3CcRmEUDYNgeDsKk3GUhEMWUYCQeETSHLBSQVoohustFVUd2O+XoLY8hcGUGiqKdRz6Cl4r0CbmBvLDAYsZ16Wgu5XrwUi64YIpkGTy/OKRkirc3oAik/1J6lJ9giYgsHTRCjwVbHZlvWZFWuUgUVwbfHCdM5cZ3M8wg021nDDwCLwbkAxQSEaFBo/kVDJqCrUjE6MqDCig7EmKXVex4dLYQXP6rvkfPHkU1HUZ4GSpM6Fbxs4gG85m6OQSd05NpTq/CvRYW08YZLQSZtqP2YKn0vBC2hZDE9F2F6LK5aN1hHQb9P5HpVEElPWctXI7VrbcFG+LVuScy8YSN6IoUiq6FTVG8aQytZw9AQGNxzktSy7XcamKLW+aUUrurwUu/EwUb3im5mvp07TW7aOr1J9jfNaEV1TxeoifuA02Hzyid3oqqNbHUdDD+LWqldjB3Ahx40JjQdyQUDenipfmBx61BSf84LkbkNx8Rlh6dwSqt+fxFug0Rugb4M9xX9jrAGxwb/Nfg/8CaS38v5pf/rFUx/9Z7KHfO3i0CUf/zbfRf3tN9Lsxrh7/f0EfDD99VnskNZzrPvCGGvhdBUHERufEn2S/xvsFqlre5xwE0x/IbGGHHGUZiK3sE+BdcrByye7J/zbqw3HQfFfE/n/z8r/8Ba+kJ6H9CAAA&lt;/values&gt;&lt;/sys_hub_action_instance_v2&gt;&lt;sys_hub_alias_mapping action="delete_multiple" query="source_id=f2b74edec3e47210da7b9702b4013137"/&gt;&lt;sys_hub_action_instance_v2 action="INSERT_OR_UPDATE"&gt;&lt;action_type display_value="Update Record"&gt;f9d01dd2c31332002841b63b12d3aea1&lt;/action_type&gt;&lt;action_type_parent display_value="Update Record"&gt;baf174c8c3c232002841b63b12d3aee4&lt;/action_type_parent&gt;&lt;attributes/&gt;&lt;comment&gt;Update the Vehicle Status of the Vehicle Tracker record to Out on Field&lt;/comment&gt;&lt;compiled_snapshot&gt;f9d01dd2c31332002841b63b12d3aea1&lt;/compiled_snapshot&gt;&lt;display_text/&gt;&lt;flow display_value="Copy of Request Loaner Vehicle"&gt;a2b70edec3e47210da7b9702b40131e3&lt;/flow&gt;&lt;generation_source/&gt;&lt;order&gt;7&lt;/order&gt;&lt;parent_ui_id&gt;9bb90c8d-243d-44eb-828a-ec019d73b674&lt;/parent_ui_id&gt;&lt;sys_class_name&gt;sys_hub_action_instance_v2&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-10-14 23:11:52&lt;/sys_created_on&gt;&lt;sys_id&gt;fab74edec3e47210da7b9702b4013136&lt;/sys_id&gt;&lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;&lt;sys_scope display_value="Loaner Vehicle Request and Inventory"&gt;5f41d9a3c3803210da7b9702b4013135&lt;/sys_scope&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-10-14 23:11:52&lt;/sys_updated_on&gt;&lt;ui_id&gt;8fd45c43-eef4-4d8f-8569-fb3ec73ffe98&lt;/ui_id&gt;&lt;updation_source/&gt;&lt;values&gt;H4sIAAAAAAAA/+VVXU/bMBT9K5Wf28pp+kXfJiqkSQwkQH1hKLqxb6g1x8lsp9BV/e+zEyetALEi8YLWN9/Pc07vae93RHCyIGPkNDqLpiyO4nhE6Wg+jtJpnEYjHgNiRPpEQY6uUiMrNHfvDcjKB3Y7nE9jDowPaBTxwXhKcQCjOB3wyWzsR4zTyWzY9O33rpMLU0rYrsIAF2FrIblGRRb3D31Sgna7LGqy2L1InQpWQorSld60aF+it9vSv3nBqhyVTUQbvAydy5DpfV+6jGvycCLaJ/hsUXF0QDKQBvskB8XBFnpLFlZXLqAR+LWS265iLZRtiObwbMQft3lMfV2GjhkLInTPJAjUhLMlWLh1k5mtdKdXIRiaRhOOGVTSnh/HmoLr0opCNS0WUtl2F7LK1VWjCOkGHH0flXEgsPQ8PfKGVna7Lp5uWpAXQtWSBIqyYCC7F1irRVpZD2dHUGKtcQ5lKdRjUupiI+pmByUfPkr3GGayeHI7jXhUQ2Ae99CpCsMLF1/W4RVo4Un8cGNc875PzNacSzDmQMVpmPyuPJKGWKCQ1CrUEiT1JfhmpkVpv7lVGwzA9/1gh3Ty3oWxs8NBHc08WOI5iejsbD6fJbIAhTqhyQbXgrlKq4H9cuhfuWDVFPTuuoKPmeIEyK0p7upTeJtC8MWr2OVxb++qSQRXTD7NFfOv5IpA48vb4l9moKN3f26PLqm+f3NkhPbqjQVbmZ8VpTEvKr83yQRK/toGJ3R8zBcnoG99ceEXmDfotKbA3EG1mDT0XhgjJHurkOz+Mj7NHdGU1p8v5JH/5p/j4S9doNXzSgkAAA==&lt;/values&gt;&lt;/sys_hub_action_instance_v2&gt;&lt;sys_hub_alias_mapping action="delete_multiple" query="source_id=fab74edec3e47210da7b9702b4013136"/&gt;&lt;sys_hub_action_instance_v2 action="INSERT_OR_UPDATE"&gt;&lt;action_type display_value="Update Record"&gt;f9d01dd2c31332002841b63b12d3aea1&lt;/action_type&gt;&lt;action_type_parent display_value="Update Record"&gt;baf174c8c3c232002841b63b12d3aee4&lt;/action_type_parent&gt;&lt;attributes/&gt;&lt;comment&gt;Update the Vehicle Status of the Vehicle Tracker record to Returned to Warehouse and Tracker Status to Cancelled&lt;/comment&gt;&lt;compiled_snapshot&gt;f9d01dd2c31332002841b63b12d3aea1&lt;/compiled_snapshot&gt;&lt;display_text/&gt;&lt;flow display_value="Copy of Request Loaner Vehicle"&gt;a2b70edec3e47210da7b9702b40131e3&lt;/flow&gt;&lt;generation_source/&gt;&lt;order&gt;10&lt;/order&gt;&lt;parent_ui_id&gt;5e429928-16d7-4261-944c-7c6da3f6bf89&lt;/parent_ui_id&gt;&lt;sys_class_name&gt;sys_hub_action_instance_v2&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-10-14 23:11:52&lt;/sys_created_on&gt;&lt;sys_id&gt;fab74edec3e47210da7b9702b4013137&lt;/sys_id&gt;&lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;&lt;sys_scope display_value="Loaner Vehicle Request and Inventory"&gt;5f41d9a3c3803210da7b9702b4013135&lt;/sys_scope&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-10-14 23:11:52&lt;/sys_updated_on&gt;&lt;ui_id&gt;ee571db4-05f3-4c85-af73-c1b3a57c17fb&lt;/ui_id&gt;&lt;updation_source/&gt;&lt;values&gt;H4sIAAAAAAAA/+VVXU/bMBT9K5Wf2ypp+kXfJiqkSQwkQH3ZmHVj31JrjpPZTqGr+t93kzihAsRA4gUtb75fPufknuT7ninJFmyMMopP4qlI4iQZRdFoPo7TaZLGI5kAYsz6zECGVGlR5FbSeQu6rAL7Pc6niQQhB1Ecy8F4GuEARkk6kJPZuBoxTiezYdN3OFCnVK7QsFuFARQRG6WlRcMW32/7rABLd3m0bLF/knorWA0paiq9atE+Re93RXWWuSgzNJ6rNngeOpch0/u6pAw1VXDiqM/wwaORSEDWoB32WQZGgs/tji28LSlgEeSl0buuYqOMb4hm8ODUH7p5HFV1ayRmIojQHXkQqAmvl+DhmiYLX9pOr1wJdI0mEtdQan96HGsKLguvctO0eEh1253rMjMXjSKsG3D0PkpHILCoeFbIG1rr601+f9WCPFOmliRQ1LkA3Z3Ae6vS0ldw9gw11hpnUBTK3PHC5ltVNxOUbHin6TBc6/ye7nTqzgxBVLiHpCoMzyi+rMMrsKoi8Y3GUPOhz9zOnWpw7pEKach/lxWShligwGsVagl4vQlVs7Cq8F/oqi0G4Id+sEM6eW3DxMnjQh3NfLTEA4+j2cl8PuM6B4OWR3yLGyWo0lsQvwj9MxesmoLeTVfwPlO8AXJript6FV6mEHzxLHZ+3Nu7aBLBFZMPc8X8M7ki0Pj0tviXGaLRq5/bo02q998dGSFsO3cefOl+lFGUSAEkk9Yof7aeOM5apPdpUHKf83uwuMlJ9edu+bjB73PZG7RoXXamUEv3gjitxTAjRh55I9YTm4VkbxWS3Q/ow7wWT6P6+USO+2/+Q7d/AcIWPISYCQAA&lt;/values&gt;&lt;/sys_hub_action_instance_v2&gt;&lt;sys_hub_alias_mapping action="delete_multiple" query="source_id=fab74edec3e47210da7b9702b4013137"/&gt;&lt;sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=a2b70edec3e47210da7b9702b40131e3"/&gt;&lt;sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=a2b70edec3e47210da7b9702b40131e3^sys_idNOT INaeb74edec3e47210da7b9702b401312f,e6b74edec3e47210da7b9702b401312e"/&gt;&lt;sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE"&gt;&lt;attributes/&gt;&lt;block display_value=""&gt;3a7e4874c3a43210da7b9702b4013190&lt;/block&gt;&lt;comment/&gt;&lt;connected_to&gt;9bb90c8d-243d-44eb-828a-ec019d73b674&lt;/connected_to&gt;&lt;decision_table/&gt;&lt;display_text/&gt;&lt;flow display_value="Copy of Request Loaner Vehicle"&gt;a2b70edec3e47210da7b9702b40131e3&lt;/flow&gt;&lt;flow_variables_assigned/&gt;&lt;generation_source/&gt;&lt;logic_definition display_value="Else"&gt;1f781bf3c32232002841b63b12d3aee6&lt;/logic_definition&gt;&lt;order&gt;8&lt;/order&gt;&lt;outputs_assigned/&gt;&lt;parent_ui_id/&gt;&lt;sys_class_name&gt;sys_hub_flow_logic_instance_v2&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-10-14 23:11:52&lt;/sys_created_on&gt;&lt;sys_id&gt;aeb74edec3e47210da7b9702b401312f&lt;/sys_id&gt;&lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;&lt;sys_scope/&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-10-14 23:11:52&lt;/sys_updated_on&gt;&lt;ui_id&gt;5e429928-16d7-4261-944c-7c6da3f6bf89&lt;/ui_id&gt;&lt;updation_source/&gt;&lt;values&gt;H4sIAAAAAAAA/6tWyi8tKSgtKQ7JdywuzkzPU7KKjtVRyswDiUHYZYlFmYlJOalQbkpqcmZxZn5eCEjME0ldSmVeYm5mMrJQeX5RdlpOfjlCrBYAD1ouqHEAAAA=&lt;/values&gt;&lt;workflow_reference/&gt;&lt;/sys_hub_flow_logic_instance_v2&gt;&lt;sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE"&gt;&lt;attributes/&gt;&lt;block display_value=""&gt;1072e3e8c3a03210da7b9702b4013170&lt;/block&gt;&lt;comment/&gt;&lt;connected_to/&gt;&lt;decision_table/&gt;&lt;display_text/&gt;&lt;flow display_value="Copy of Request Loaner Vehicle"&gt;a2b70edec3e47210da7b9702b40131e3&lt;/flow&gt;&lt;flow_variables_assigned/&gt;&lt;generation_source/&gt;&lt;logic_definition display_value="If"&gt;af4e1945c3e232002841b63b12d3ae3e&lt;/logic_definition&gt;&lt;order&gt;4&lt;/order&gt;&lt;outputs_assigned/&gt;&lt;parent_ui_id/&gt;&lt;sys_class_name&gt;sys_hub_flow_logic_instance_v2&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-10-14 23:11:52&lt;/sys_created_on&gt;&lt;sys_id&gt;e6b74edec3e47210da7b9702b401312e&lt;/sys_id&gt;&lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;&lt;sys_scope/&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-10-14 23:11:52&lt;/sys_updated_on&gt;&lt;ui_id&gt;9bb90c8d-243d-44eb-828a-ec019d73b674&lt;/ui_id&gt;&lt;updation_source/&gt;&lt;values&gt;H4sIAAAAAAAA/+1VXU/bMBT9K5WfQ+V89PMNgZiQYEgr4mWg6MZ2WmuOndkOkFX977tO0hZtTAONx73Fx9f3nnN6j7olpvF1492tOXVOrjVZfn2IiNQBw+8tKZV5ujJryS6186CZWLXukpMlocmU8RIoS4GmSUw5zIrFjCZFRuM0zlISEQ2VwEpmNJdeGp13QEQeQTXh4rSurXkUfFS0o2vQsBbWjT5Z09RYxKWrFbR3b6llG6m4FQP7GizO8cKS5faXKxmYlxTKeMFilibTNKE0mWdxMU2LOOEpCAjMFRRCYenZnvroqkP+rMm3dcCdt1Kvh/PV0GW1B43lgVVMIyKevdBcIJ8SlBMRqUBz8Ma2B8QK4DdaHYGN1B7bkVD87OQPHJhMJqGwFCiRif7ycMwHD3u4PAcPSKVhvrFDKdsYyYTrzeGihEb5s5dYX3BTB6n9Ew+F2r82qqn0594Rcmiw/8kQaRySEHVQGqgPOsrVxjx92bO8kLpzZbhUhoE6nMCjd0XjA58tEUpU2CivoK7R0TyshOweI5dqvFZ4GIeNxaFhm8fAAvExGgvjC8TPO/gOrAwqrrENPu5pFuAky7vNx3ZokyC7iLjWnSlw7igS3c2/N4FiL3kQl/f+hCfMytqf4uRHMejYRR8bpBcZ2m7TYsGwQ3pSzPj8JCvxa5Gx+CRLp0UWl/PFLJ6NoYsPqBxne7Hb3TeUphyGUP0et49q+75kLmBSTmI6eT2Z2fS1ZL5uz3vimPwljmEX3phGSun/OP5zHKXL+xAN2rrhH5jGhxCffubBayYdUrsN2OX+3y9ctLhcIbNH6MnYb0HUEdv9BEkgNqNHBwAA&lt;/values&gt;&lt;workflow_reference/&gt;&lt;/sys_hub_flow_logic_instance_v2&gt;&lt;sys_hub_pill_compound action="delete_multiple" query="attached_to=a2b70edec3e47210da7b9702b40131e3"/&gt;&lt;sys_hub_flow_variable action="delete_multiple" query="model=a2b70edec3e47210da7b9702b40131e3"/&gt;&lt;sys_documentation action="INSERT_OR_UPDATE"&gt;&lt;element&gt;request_item&lt;/element&gt;&lt;help/&gt;&lt;hint/&gt;&lt;label&gt;Request Item&lt;/label&gt;&lt;language&gt;en&lt;/language&gt;&lt;name&gt;var__m_sys_hub_flow_input_a2b70edec3e47210da7b9702b40131e3&lt;/name&gt;&lt;plural/&gt;&lt;sys_class_name&gt;sys_documentation&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-10-14 23:11:52&lt;/sys_created_on&gt;&lt;sys_id&gt;2ab74edec3e47210da7b9702b4013103&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name/&gt;&lt;sys_package display_value="Loaner Vehicle Request and Inventory" source="x_1079887_loaner_0"&gt;5f41d9a3c3803210da7b9702b4013135&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Loaner Vehicle Request and Inventory"&gt;5f41d9a3c3803210da7b9702b4013135&lt;/sys_scope&gt;&lt;sys_update_name/&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-10-14 23:11:52&lt;/sys_updated_on&gt;&lt;url/&gt;&lt;url_target/&gt;&lt;/sys_documentation&gt;&lt;sys_documentation action="INSERT_OR_UPDATE"&gt;&lt;element&gt;table_name&lt;/element&gt;&lt;help/&gt;&lt;hint/&gt;&lt;label&gt;Table Name&lt;/label&gt;&lt;language&gt;en&lt;/language&gt;&lt;name&gt;var__m_sys_hub_flow_input_a2b70edec3e47210da7b9702b40131e3&lt;/name&gt;&lt;plural/&gt;&lt;sys_class_name&gt;sys_documentation&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-10-14 23:11:52&lt;/sys_created_on&gt;&lt;sys_id&gt;e2b74edec3e47210da7b9702b4013109&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name/&gt;&lt;sys_package display_value="Loaner Vehicle Request and Inventory" source="x_1079887_loaner_0"&gt;5f41d9a3c3803210da7b9702b4013135&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Loaner Vehicle Request and Inventory"&gt;5f41d9a3c3803210da7b9702b4013135&lt;/sys_scope&gt;&lt;sys_update_name/&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-10-14 23:11:52&lt;/sys_updated_on&gt;&lt;url/&gt;&lt;url_target/&gt;&lt;/sys_documentation&gt;&lt;sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_a2b70edec3e47210da7b9702b40131e3"/&gt;&lt;sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_a2b70edec3e47210da7b9702b40131e3"/&gt;&lt;sys_flow_trigger_plan action="delete_multiple" query="plan_id=a2b70edec3e47210da7b9702b40131e3"/&gt;&lt;sys_flow_subflow_plan action="delete_multiple" query="plan_id=a2b70edec3e47210da7b9702b40131e3"/&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>2003531641</payload_hash>
+        <record_name>Copy of Request Loaner Vehicle</record_name>
+        <reverted_from/>
+        <source>ce0e7fa1c3243210da7b9702b4013112</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-14 23:11:53</sys_created_on>
+        <sys_id>7ab74edec3e47210da7b9702b401314a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>199e4fe93d30000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-14 23:11:53</sys_updated_on>
+        <type>Flow</type>
+        <update_guid>3eb74ede84e472109f39f5afb34d0b49</update_guid>
+        <update_guid_history>3eb74ede84e472109f39f5afb34d0b49:2003531641,eeb70edea4e47210f7d8f5015405fdf7:-1761385687</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-14 23:12:55</sys_created_on>
+        <sys_db_object display_value="" name="sys_hub_flow">sys_hub_flow</sys_db_object>
+        <sys_id>39ac90915ac547a092aa37f34df1d900</sys_id>
+        <sys_metadata>a2b70edec3e47210da7b9702b40131e3</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Copy of Request Loaner Vehicle</sys_name>
+        <sys_package display_value="Loaner Vehicle Request and Inventory" source="x_1079887_loaner_0">5f41d9a3c3803210da7b9702b4013135</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Loaner Vehicle Request and Inventory">5f41d9a3c3803210da7b9702b4013135</sys_scope>
+        <sys_scope_delete display_value="">a4dcfe5df6264a3ca3ccd2f58f883f90</sys_scope_delete>
+        <sys_update_name>sys_hub_flow_a2b70edec3e47210da7b9702b40131e3</sys_update_name>
+        <sys_update_version display_value="sys_hub_flow_a2b70edec3e47210da7b9702b40131e3">7ab74edec3e47210da7b9702b401314a</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-14 23:12:55</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>
